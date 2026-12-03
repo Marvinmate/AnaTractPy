@@ -7,11 +7,11 @@
 !THIRD_PARTY.md
 !MANIFEST.in
 !src/
-!src/streampy/
-!src/streampy/*.py
-!src/streampy/population/
-!src/streampy/population/*.py
-!src/streampy/population/matcher.cpp
+!src/anatractpy/
+!src/anatractpy/*.py
+!src/anatractpy/population/
+!src/anatractpy/population/*.py
+!src/anatractpy/population/matcher.cpp
 !containers/
 !containers/MNE.Dockerfile
 !containers/install-wheel.sh

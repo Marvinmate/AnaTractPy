@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 from .files import digest as sha
-from streampy.io import read_json as read
+from anatractpy.io import read_json as read
 
 import nibabel as nib
 import numpy as np
@@ -250,7 +250,7 @@ def run(args):
     table = getattr(args,'participants',None)
     selection = None
     if table:
-        from streampy.contracts import read_population, normalize_selection
+        from anatractpy.contracts import read_population, normalize_selection
         selection = read_population(table)
         for subject,visits in selection.items():
             available = {v for s,v in universe if s==subject}

@@ -12,10 +12,10 @@ from unittest.mock import patch
 import nibabel as nib
 import numpy as np
 
-from streampy import cli, versions
-from streampy.contracts import normalize_selection, read_population
-from streampy.microstructure import safe_mean, safe_std, safe_weighted
-from streampy.qc import robust_z
+from anatractpy import cli, versions
+from anatractpy.contracts import normalize_selection, read_population
+from anatractpy.microstructure import safe_mean, safe_std, safe_weighted
+from anatractpy.qc import robust_z
 
 
 def run(name, *arguments):
@@ -25,7 +25,7 @@ def run(name, *arguments):
 
 class PublicCommands(unittest.TestCase):
     def test_help_version_and_arguments_for_each_scientific_command(self):
-        entries = {ep.name: ep for ep in metadata.distribution("streampy").entry_points
+        entries = {ep.name: ep for ep in metadata.distribution("anatractpy").entry_points
                    if ep.group == "console_scripts"}
         self.assertTrue(entries)
         for name, entry in entries.items():
@@ -45,7 +45,7 @@ class PublicCommands(unittest.TestCase):
             for side, expected in (("left", "81 21 21\n"), ("right", "\n")):
                 buf = io.StringIO()
                 with redirect_stdout(buf):
-                    run("streampy_tractography_mask_ids", "--input", p, "--side", side)
+                    run("anatractpy_tractography_mask_ids", "--input", p, "--side", side)
                 self.assertEqual(buf.getvalue(), expected)
 
     def test_nucleus_statistics_preserve_positive_support(self):
@@ -54,7 +54,7 @@ class PublicCommands(unittest.TestCase):
             for stem, values in (("mask", [1, 1, 0, 0]), ("density", [3, 0, 5, -2])):
                 image = nib.Nifti1Image(np.array(values, dtype="float32").reshape(2, 2, 1), np.eye(4))
                 nib.save(image, p / f"{stem}.nii.gz")
-            root = ("streampy_nuclei_record", "--folder", p, "--label-id", "9", "--name", "L")
+            root = ("anatractpy_nuclei_record", "--folder", p, "--label-id", "9", "--name", "L")
             run(*root, "--count", "4")
             record = json.loads((p / "record.json").read_text())
             self.assertEqual([record[k] for k in ("mask_voxel_count","streamline_count","density_voxel_count","density_sum")], [2,4,2,8.0])
@@ -75,7 +75,7 @@ class PublicCommands(unittest.TestCase):
                 args.extend(["--"+key, key])
             for ix,name in enumerate(cli.COUNTS):
                 args.extend(["--"+name.replace("_","-"), str(ix)])
-            run("streampy_tractography_hemisphere_report", *args, "--angle","220","--tolerance","1.0",
+            run("anatractpy_tractography_hemisphere_report", *args, "--angle","220","--tolerance","1.0",
                 "--removed-percentage","75.0","--report-json",p/"r.json","--report-tsv",p/"r.tsv")
             record=json.loads((p/"r.json").read_text())
             self.assertIs(type(record["parameters"]["loop_angle"]), int)
@@ -90,8 +90,8 @@ class PublicCommands(unittest.TestCase):
     def test_version_yaml_records_distribution_not_import_name(self):
         buf=io.StringIO()
         with redirect_stdout(buf):
-            versions.main(["streampy","numpy"])
-        expected=f'    streampy: "0.6.0"\n    numpy: "{metadata.version("numpy")}"\n'
+            versions.main(["anatractpy","numpy"])
+        expected=f'    anatractpy: "0.6.0"\n    numpy: "{metadata.version("numpy")}"\n'
         self.assertEqual(buf.getvalue(),expected)
 
 

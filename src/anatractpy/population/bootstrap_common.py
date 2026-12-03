@@ -4,7 +4,7 @@ from decimal import Decimal, ROUND_CEILING
 from pathlib import Path
 
 from .files import write_json
-from streampy.io import read_json
+from anatractpy.io import read_json
 
 import numpy as np
 

@@ -5,21 +5,21 @@ from pathlib import Path
 import sys
 
 COMMANDS = {
-    'streampy_population_inventory': ('inventory', 'Validate NIHPD inputs and construct the included/excluded population.', 'records execution roots archive-sources? participants previous settings reference mask out geometry? metrics?'),
-    'streampy_population_inputs': ('inputs', 'Materialize the verified geometry or DTI dependency set.', 'manifest kind out'),
-    'streampy_population_prepare': ('prepare', 'Resample a consecutive participant batch to 24 arclength samples.', 'geometry reference start count out'),
-    'streampy_population_master': ('master', 'Construct the canonical stratified master and reference maps.', 'geometry batches reference mask seed out'),
-    'streampy_population_match': ('match', 'Find exact participant matches for the stratified master anchors.', 'prepared queries? start count workers out'),
-    'streampy_population_geometric_queries': ('geometric_queries', 'Construct arclength queries for the mean of direction-aligned participant matches.', 'prepared matches out'),
-    'streampy_population_normative': ('normative', 'Reduce verified match batches into normative products.', 'prepared matches queries? geometric-matches? reference mask method workers out'),
-    'streampy_population_microstructure': ('microstructure', 'Estimate matched-participant DTI values and emit track scalars.', 'prepared normative metrics reference out'),
-    'streampy_consensus_geomean_population': ('geomean', 'Build the balanced historical leave-one-participant-out spatial consensus.', 'geometry reference seed archive historical-report? historical-tracks? certificates? out'),
-    'streampy_consensus_centroid': ('centroid', 'Build centroid families from the balanced 50% spatial consensus.', 'geometry geomean out'),
-    'streampy_population_bootstrap_reference': ('reference', 'Rasterize reference maps for whole-population bootstrap reconstruction.', 'prepared normative reference out'),
-    'streampy_population_bootstrap_fixed': ('fixed', 'Evaluate a consecutive block of fixed-anchor bootstrap replicates.', 'prepared normative first count out'),
-    'streampy_population_bootstrap_reconstruction': ('reconstruction', 'Rebuild normative masters for a consecutive bootstrap replicate batch.', 'prepared normative reference maps first count out'),
-    'streampy_population_bootstrap_summary': ('summary', 'Reduce all fixed-anchor and full reconstruction bootstrap batches.', 'prepared normative fixed reconstructions out'),
-    'streampy_population_render': ('render', 'Render the validated sagittal, coronal and axial 4 × 3 boards.', 'metrics geomean centroid display out'),
+    'anatractpy_population_inventory': ('inventory', 'Validate NIHPD inputs and construct the included/excluded population.', 'records execution roots archive-sources? participants previous settings reference mask out geometry? metrics?'),
+    'anatractpy_population_inputs': ('inputs', 'Materialize the verified geometry or DTI dependency set.', 'manifest kind out'),
+    'anatractpy_population_prepare': ('prepare', 'Resample a consecutive participant batch to 24 arclength samples.', 'geometry reference start count out'),
+    'anatractpy_population_master': ('master', 'Construct the canonical stratified master and reference maps.', 'geometry batches reference mask seed out'),
+    'anatractpy_population_match': ('match', 'Find exact participant matches for the stratified master anchors.', 'prepared queries? start count workers out'),
+    'anatractpy_population_geometric_queries': ('geometric_queries', 'Construct arclength queries for the mean of direction-aligned participant matches.', 'prepared matches out'),
+    'anatractpy_population_normative': ('normative', 'Reduce verified match batches into normative products.', 'prepared matches queries? geometric-matches? reference mask method workers out'),
+    'anatractpy_population_microstructure': ('microstructure', 'Estimate matched-participant DTI values and emit track scalars.', 'prepared normative metrics reference out'),
+    'anatractpy_consensus_geomean_population': ('geomean', 'Build the balanced historical leave-one-participant-out spatial consensus.', 'geometry reference seed archive historical-report? historical-tracks? certificates? out'),
+    'anatractpy_consensus_centroid': ('centroid', 'Build centroid families from the balanced 50% spatial consensus.', 'geometry geomean out'),
+    'anatractpy_population_bootstrap_reference': ('reference', 'Rasterize reference maps for whole-population bootstrap reconstruction.', 'prepared normative reference out'),
+    'anatractpy_population_bootstrap_fixed': ('fixed', 'Evaluate a consecutive block of fixed-anchor bootstrap replicates.', 'prepared normative first count out'),
+    'anatractpy_population_bootstrap_reconstruction': ('reconstruction', 'Rebuild normative masters for a consecutive bootstrap replicate batch.', 'prepared normative reference maps first count out'),
+    'anatractpy_population_bootstrap_summary': ('summary', 'Reduce all fixed-anchor and full reconstruction bootstrap batches.', 'prepared normative fixed reconstructions out'),
+    'anatractpy_population_render': ('render', 'Render the validated sagittal, coronal and axial 4 × 3 boards.', 'metrics geomean centroid display out'),
 }
 HELP = {
     'records':'Live JSON records, optional with archive input.',
@@ -44,7 +44,7 @@ HELP = {
     'matches':'All matching batch directories, in any order.',
     'workers':'Maximum number of concurrent participant workers or tckmap threads.',
     'method':'Normative representation to produce.',
-    'queries':'Authenticated geometric mean and arclength queries, produced by streampy_population_geometric_queries.',
+    'queries':'Authenticated geometric mean and arclength queries, produced by anatractpy_population_geometric_queries.',
     'geometric-matches':'All matching batches from the geometric second pass.',
     'normative':'Stratified normative result directory.',
     'historical-report':'Optional historical cohort census and run parameters JSON.',
@@ -78,7 +78,7 @@ def main(argv=None, command=None):
         return main(options.arguments, options.command)
     operation, description, fields = COMMANDS[name]
     parser = argparse.ArgumentParser(prog=name, description=description)
-    parser.add_argument('--version', action='version', version='%(prog)s '+version('streampy'))
+    parser.add_argument('--version', action='version', version='%(prog)s '+version('anatractpy'))
     for field in fields.split():
         key = field.rstrip('?')
         optional = field.endswith('?') or key in {'records','execution','roots','participants','previous','archive','workers'}
@@ -105,7 +105,7 @@ def main(argv=None, command=None):
         stages.inventory_stage(args)
     elif operation=='inputs':
         stages.stage_inputs(args.manifest,args.kind,args.out)
-    elif name.startswith('streampy_population_bootstrap_'):
+    elif name.startswith('anatractpy_population_bootstrap_'):
         stages.bootstrap(args,operation)
     else:
         getattr(stages,operation)(args)

@@ -1,10 +1,10 @@
 Bootstrap: docker-archive
-From: streampy-0.6.0-linux-amd64.tar
+From: anatractpy-0.6.0-linux-amd64.tar
 
 %labels
-    org.opencontainers.image.title StreamPy
+    org.opencontainers.image.title AnaTractPy
     org.opencontainers.image.version 0.6.0
     org.neurolines.science-reference 772bcea0b767fbf665c6eea18ad43efcfe798b22
 
 %test
-    sh /opt/streampy/verify-runtime.sh
+    sh /opt/anatractpy/verify-runtime.sh

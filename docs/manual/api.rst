@@ -7,7 +7,7 @@ read directly from the versioned Python source. Helpers used internally by a
 workflow may accept its validated argument object. The cookbook demonstrates
 file-based and array-based interfaces that can be called independently.
 
-.. streampy-api::
+.. anatractpy-api::
 
 Reading the domains
 -------------------

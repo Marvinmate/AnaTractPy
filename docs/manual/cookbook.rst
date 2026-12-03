@@ -14,7 +14,7 @@ This example creates synthetic geometry in a temporary directory.
    from pathlib import Path
    from tempfile import TemporaryDirectory
    import numpy as np
-   from streampy.population.science import save_tck, raw_tck, vertices
+   from anatractpy.population.science import save_tck, raw_tck, vertices
 
    curve = np.array([[1, 2, 3], [4, 6, 3]], dtype=np.float32)
    with TemporaryDirectory() as tmp:
@@ -29,8 +29,8 @@ Interpret threshold boundaries
 
 .. code-block:: python
 
-   from streampy.population.bootstrap_common import threshold_count
-   from streampy.population.products import fa_class
+   from anatractpy.population.bootstrap_common import threshold_count
+   from anatractpy.population.products import fa_class
 
    assert threshold_count(7, 0.75) == 6
    assert fa_class(0.35) == "green"
@@ -43,9 +43,9 @@ value into the display class. It does not estimate the value from geometry.
 File-based jobs
 ---------------
 
-Choose a command by the data that you have. `streampy_microstructure_subject`
+Choose a command by the data that you have. `anatractpy_microstructure_subject`
 summarizes a subject's supplied FA, MD, RD and AD volumes using projection and
-anatomical support. `streampy_population_match` consumes prepared participant
+anatomical support. `anatractpy_population_match` consumes prepared participant
 geometry and the population master. Each command lists its own file contract in
 :doc:`commands`. See :doc:`methods` for how zero support, invalid voxels,
 repeated participants and missing metric maps affect interpretation.

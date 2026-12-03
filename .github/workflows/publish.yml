@@ -16,8 +16,8 @@ jobs:
       - name: Require the reviewed release tag and index ownership
         env:
           TARGET: ${{ inputs.repository }}
-          TESTPYPI_OWNER: ${{ vars.TESTPYPI_STREAMPY_OWNER_CONFIRMED }}
-          PYPI_OWNER: ${{ vars.PYPI_STREAMPY_OWNER_CONFIRMED }}
+          TESTPYPI_OWNER: ${{ vars.TESTPYPI_ANATRACTPY_OWNER_CONFIRMED }}
+          PYPI_OWNER: ${{ vars.PYPI_ANATRACTPY_OWNER_CONFIRMED }}
         run: |
           test "$GITHUB_REF" = refs/tags/v0.6.0
           if [ "$TARGET" = testpypi ]; then test "$TESTPYPI_OWNER" = yes; else test "$PYPI_OWNER" = yes; fi

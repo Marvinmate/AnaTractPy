@@ -1,24 +1,28 @@
 {
   "science": {
-    "tag": "streampy:0.6.0",
-    "oci_image_manifest_digest": "sha256:705a3e1d1110bd802fd6f75b95bb94b2e450514051ab23a9d7c76db85587178c",
-    "oci_image_config_digest": "sha256:5497a3274c596b49ea834960e3e1e411b09a8534681a5ba4bbecb6db618982ae",
+    "tag": "anatractpy:0.6.0",
+    "oci_image_manifest_digest": "sha256:c7ca496a5d75d01689916094c576a849843c72d48659035e724fa1d379b1fb40",
+    "oci_image_config_digest": "sha256:3942611416e23a04e8f71cf10cf028b0752d1852df8a3396c51717e0ac0a2ab1",
     "platform": "linux/amd64",
-    "docker_image_inspect_size_bytes": 6444652549,
-    "archive": "streampy-0.6.0-linux-amd64.tar",
+    "docker_image_inspect_size_bytes": 6444652138,
+    "archive": "anatractpy-0.6.0-linux-amd64.tar",
     "recipe": "Apptainer.def",
-    "recipe_sha256": "522558218b789858246668a35913befd49b229bdd353c0dd4592419a38577ad7",
-    "upstream_base": "marvinp45/neurolines_scilus@sha256:d01a65dc58f0a5066d100f1f8fe82a0627543914ad7878cf449d404464b62398"
+    "recipe_sha256": "849d5c26ff79042ecc3770d791c29c0de42f8b71f8f9807c3b110b8e0ca3de74",
+    "upstream_base": "marvinp45/neurolines_scilus@sha256:d01a65dc58f0a5066d100f1f8fe82a0627543914ad7878cf449d404464b62398",
+    "embedded_wheel_sha256": "c1650dfb24f8d01eca5eb315648779ef4bbe80a685012752d783430bf3d206fb",
+    "matcher_elf_sha256": "d14bcc3caa5ebe6ec4c1b22338230d6f978e7c9066c55f06fdbb565d43cb50f9"
   },
   "mne": {
-    "tag": "streampy_mne:0.6.0",
-    "oci_image_manifest_digest": "sha256:83c686b5338ed337a108bd7479890c2a7a6794098fd3fbb4eae7a19d5fed283d",
-    "oci_image_config_digest": "sha256:cf90c299012c9daf2ad1c5f0a7523007072fbc180ca3faf68ae216dc3dbbfcf3",
+    "tag": "anatractpy_mne:0.6.0",
+    "oci_image_manifest_digest": "sha256:81f052ab5e4bdd0badf85cd79f3ae181f216da64a56908f1a7127fbc17c4831c",
+    "oci_image_config_digest": "sha256:52bd029e4784baa81d5a32468720b89b6c027815e62221fabe2852562a09ae60",
     "platform": "linux/amd64",
-    "docker_image_inspect_size_bytes": 170514625,
-    "archive": "streampy_mne-0.6.0-linux-amd64.tar",
+    "docker_image_inspect_size_bytes": 170513803,
+    "archive": "anatractpy_mne-0.6.0-linux-amd64.tar",
     "recipe": "MNE.Apptainer.def",
-    "recipe_sha256": "c0d483e40bf2b9f7d34f3e687d7998a0323986fd81fa12363467602a1744303f",
-    "upstream_base": "marvin45700/neurolines-mne-connectograms@sha256:7aae37cc91b8881ab4129c3de5ba2ab7e283b8201f69bf815b0428a624b287bb"
+    "recipe_sha256": "2a698d92ded85d353b4791423c81d159bca26f116ae8e4cda9f5d9500583aca0",
+    "upstream_base": "marvin45700/neurolines-mne-connectograms@sha256:7aae37cc91b8881ab4129c3de5ba2ab7e283b8201f69bf815b0428a624b287bb",
+    "embedded_wheel_sha256": "c1650dfb24f8d01eca5eb315648779ef4bbe80a685012752d783430bf3d206fb",
+    "matcher_elf_sha256": "d14bcc3caa5ebe6ec4c1b22338230d6f978e7c9066c55f06fdbb565d43cb50f9"
   }
 }

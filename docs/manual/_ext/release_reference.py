@@ -32,7 +32,7 @@ class Commands(Directive):
             # Call the console entry point from this interpreter's installed distribution.
             snippet = ('import sys; from importlib.metadata import distribution; '
                        'name=sys.argv.pop(1); sys.argv[0]=name; '
-                       'ep=next(x for x in distribution("streampy").entry_points '
+                       'ep=next(x for x in distribution("anatractpy").entry_points '
                        'if x.group=="console_scripts" and x.name==name); sys.exit(ep.load()())')
             output = subprocess.check_output([sys.executable, '-c', snippet, command, '--help'],
                                              text=True, env={**os.environ, 'COLUMNS': '88'})
@@ -45,7 +45,7 @@ class Api(Directive):
     def run(self):
         source = ROOT / 'src'
         result = []
-        for path in sorted((source / 'streampy').rglob('*.py')):
+        for path in sorted((source / 'anatractpy').rglob('*.py')):
             if path.name.startswith('_'):
                 continue
             module = '.'.join(path.relative_to(source).with_suffix('').parts)
@@ -80,6 +80,6 @@ class Api(Directive):
 
 
 def setup(app):
-    app.add_directive('streampy-commands', Commands)
-    app.add_directive('streampy-api', Api)
+    app.add_directive('anatractpy-commands', Commands)
+    app.add_directive('anatractpy-api', Api)
     return {'parallel_read_safe': True, 'parallel_write_safe': True}

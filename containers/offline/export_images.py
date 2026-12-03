@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export or verify the two StreamPy 0.6 OCI images without a registry."""
+"""Export or verify the two AnaTractPy 0.6 OCI images without a registry."""
 import argparse
 import fcntl
 import hashlib

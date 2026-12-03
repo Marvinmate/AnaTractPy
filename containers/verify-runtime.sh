@@ -1,21 +1,21 @@
 #!/bin/sh
 set -eu
-streampy_tractography_classify --version
-streampy_population_match --version
+anatractpy_tractography_classify --version
+anatractpy_population_match --version
 python3 - <<'PY'
 from importlib.metadata import version
 from pathlib import Path
 import ctypes
-import streampy.population as p
-for line in Path("/opt/streampy/container-core.txt").read_text().splitlines():
+import anatractpy.population as p
+for line in Path("/opt/anatractpy/container-core.txt").read_text().splitlines():
     if not line or line.startswith("#"):
         continue
     key, expected = line.split("==")
     assert version(key) == expected, (key, version(key), expected)
 lib, = Path(p.__file__).parent.glob("_matcher*.so")
 assert ctypes.CDLL(str(lib)).make_tree
-from streampy.population import engine, products
-from streampy import microstructure
+from anatractpy.population import engine, products
+from anatractpy import microstructure
 from scipy.ndimage import map_coordinates
 from dipy.segment.metricspeed import AveragePointwiseEuclideanMetric
 import nibabel as nib

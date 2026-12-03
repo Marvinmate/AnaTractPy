@@ -1,4 +1,4 @@
-StreamPy incorporates the original scientific implementation supplied by
+AnaTractPy incorporates the original scientific implementation supplied by
 the NeuroLines contributors. The source delivery at 772bcea contained no
 project-wide grant of rights. The original rights holder retains all applicable
 rights and must supply publication or redistribution terms. No third-party

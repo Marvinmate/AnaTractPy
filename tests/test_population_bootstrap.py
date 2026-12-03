@@ -10,10 +10,10 @@ import unittest
 import nibabel as nib
 import numpy as np
 
-from streampy.population.bootstrap_common import draw_weights, reconstruction_weights, threshold_count, thresholds
-from streampy.population.bootstrap_fixed import fixed, fixed_summary
-from streampy.population.bootstrap_reconstruction import map_metrics, reconstruction, reconstruction_summary, reference, stopping
-from streampy.population.science import load_matcher, matcher_path
+from anatractpy.population.bootstrap_common import draw_weights, reconstruction_weights, threshold_count, thresholds
+from anatractpy.population.bootstrap_fixed import fixed, fixed_summary
+from anatractpy.population.bootstrap_reconstruction import map_metrics, reconstruction, reconstruction_summary, reference, stopping
+from anatractpy.population.science import load_matcher, matcher_path
 
 
 class BootstrapTests(unittest.TestCase):

@@ -136,5 +136,5 @@ measurements. Inspect the tables, the original images and the three planes befor
 interpreting a group difference. Tractography, anatomical labeling, registration
 and population sampling each introduce uncertainty. The consensus policy, the
 stratified master, the fitted mean and the project-specific bootstrap protocol
-are NeuroLines/StreamPy methods. Literature citations identify their software
+are NeuroLines/AnaTractPy methods. Literature citations identify their software
 and anatomical components.

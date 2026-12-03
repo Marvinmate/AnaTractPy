@@ -1,10 +1,10 @@
 Bootstrap: docker-archive
-From: streampy_mne-0.6.0-linux-amd64.tar
+From: anatractpy_mne-0.6.0-linux-amd64.tar
 
 %labels
-    org.opencontainers.image.title StreamPy MNE renderer
+    org.opencontainers.image.title AnaTractPy MNE renderer
     org.opencontainers.image.version 0.6.0
 
 %test
-    streampy_visualization_connectograms --version
-    python -c 'from streampy.visualization import connectograms'
+    anatractpy_visualization_connectograms --version
+    python -c 'from anatractpy.visualization import connectograms'

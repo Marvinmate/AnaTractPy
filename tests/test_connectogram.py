@@ -9,7 +9,7 @@ import unittest
 class Connectogram(unittest.TestCase):
     def test_edges_and_rendering(self):
         import pandas as pd
-        from streampy.visualization import connectogram_graph, make_connectogram
+        from anatractpy.visualization import connectogram_graph, make_connectogram
 
         matrix = pd.DataFrame([[2.,1.,0.],[0.,1.,3.]],index=["Left-A","Left-B"],
                               columns=["1:PrG-target","2:STG-target","3:LOcC-target"])

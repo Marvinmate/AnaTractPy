@@ -19,7 +19,7 @@ def matcher_path():
     """Return the C ABI library compiled when the platform wheel was built."""
     libraries = sorted(Path(__file__).parent.glob('_matcher*.so')) + sorted(Path(__file__).parent.glob('_matcher*.dylib'))
     if len(libraries) != 1:
-        raise RuntimeError('Install the streampy platform wheel containing the compiled matcher')
+        raise RuntimeError('Install the anatractpy platform wheel containing the compiled matcher')
     return libraries[0]
 
 

@@ -11,7 +11,7 @@ import numpy as np
 
 from test_population_fixture import build, dump
 
-from streampy.population import inventory
+from anatractpy.population import inventory
 
 
 class PopulationInventory(unittest.TestCase):

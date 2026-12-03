@@ -1,7 +1,7 @@
-StreamPy
-========
+AnaTractPy
+==========
 
-StreamPy (Streamline Processing in Python) is a Python/C++ library for diffusion MRI,
+AnaTractPy (Tractography Analysis in Python) is a Python/C++ library for diffusion MRI,
 streamline processing, tractography and structural connectivity. Its commands take
 tractograms, spatial references, metric maps, label tables and explicit provenance.
 NeuroLines uses these commands inside Nextflow processes. You can also run them in

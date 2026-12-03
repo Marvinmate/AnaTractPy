@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 
-project = 'StreamPy'
+project = 'AnaTractPy'
 author = 'NeuroLines contributors'
 release = '0.6.0'
 version = release

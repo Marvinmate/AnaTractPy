@@ -5,9 +5,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from streampy.population.cli import COMMANDS, main
-from streampy.population.files import snapshot_verified
-from streampy.population.stages import batch_files, batch_range, stage_inputs
+from anatractpy.population.cli import COMMANDS, main
+from anatractpy.population.files import snapshot_verified
+from anatractpy.population.stages import batch_files, batch_range, stage_inputs
 
 
 class PopulationStageTests(unittest.TestCase):
@@ -88,7 +88,7 @@ class GeometricPassTests(unittest.TestCase):
         import nibabel as nib
         import numpy as np
         from test_population_fixture import build
-        from streampy.population import stages
+        from anatractpy.population import stages
         if not shutil.which('tckmap'):
             self.skipTest('MRtrix3 tckmap required')
         with TemporaryDirectory() as tmp:

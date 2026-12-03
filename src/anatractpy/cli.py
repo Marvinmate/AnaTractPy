@@ -309,7 +309,7 @@ DESCRIPTIONS = {
 
 
 def command_name(command):
-    return "streampy_" + command.replace(" ", "_").replace("-", "_")
+    return "anatractpy_" + command.replace(" ", "_").replace("-", "_")
 
 
 FIXED_OUTPUTS = {
@@ -348,7 +348,7 @@ def main(argv=None):
             print(__version__)
             return
         if argsv in ([], ["--help"], ["-h"]):
-            print("StreamPy", __version__)
+            print("AnaTractPy", __version__)
             for key in sorted(COMMANDS):
                 print(f"  {command_name(key):39s} {DESCRIPTIONS[key]}")
             return

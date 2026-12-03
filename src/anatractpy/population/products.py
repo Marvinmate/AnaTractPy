@@ -76,7 +76,7 @@ def geomean(rows, ref, seed, folder, archive=None, *, historical_report=None, hi
 
 
 def _geomean(rows, ref, seed, folder, historical_report, historical_tracks, certificates, scratch):
-    from streampy import consensus
+    from anatractpy import consensus
     name = 'THALtoBRAIN'
     identities = [(r['subject'], r['session']) for r in rows]
     counts = dict(zip(identities, (r['count'] for r in rows)))

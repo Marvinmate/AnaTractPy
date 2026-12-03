@@ -22,8 +22,8 @@ jobs:
           python -m venv "$RUNNER_TEMP/sdist"
           "$RUNNER_TEMP/sdist/bin/python" -m pip install "$GITHUB_WORKSPACE"/dist/*.tar.gz
           cd "$RUNNER_TEMP"
-          "$RUNNER_TEMP/sdist/bin/python" -I -c 'import streampy; from importlib.metadata import version; assert version("streampy") == "0.6.0"'
-          "$RUNNER_TEMP/sdist/bin/streampy_population_inventory" --version
+          "$RUNNER_TEMP/sdist/bin/python" -I -c 'import anatractpy; from importlib.metadata import version; assert version("anatractpy") == "0.6.0"'
+          "$RUNNER_TEMP/sdist/bin/anatractpy_population_inventory" --version
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: source-distribution

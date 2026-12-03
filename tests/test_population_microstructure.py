@@ -5,13 +5,13 @@ import unittest
 
 import nibabel as nib
 import numpy as np
-from streampy.population.products import fa_class, sample_metric, write_scalars
+from anatractpy.population.products import fa_class, sample_metric, write_scalars
 
 
 class MatchedMicrostructure(unittest.TestCase):
     def test_missing_fa_titles_require_all_streamlines_at_each_threshold(self):
         from unittest.mock import patch
-        from streampy.population import figures
+        from anatractpy.population import figures
 
         method = 'Population_Mean_FA'
         white = (Path('white.tck'), figures.COLORS['white'])
@@ -74,7 +74,7 @@ class MatchedMicrostructure(unittest.TestCase):
     def test_all_five_class_files_follow_the_tsv(self):
         import csv
         from unittest.mock import patch
-        from streampy.population.products import COLORS, LEVELS, microstructure, save_tck
+        from anatractpy.population.products import COLORS, LEVELS, microstructure, save_tck
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             norm = root/'input'
@@ -94,7 +94,7 @@ class MatchedMicrostructure(unittest.TestCase):
                 (source/(tag+'.tsv')).write_text('master_index\tn_present\tfrequency\n'+
                                                  ''.join(f'{i}\t2\t1.0\n' for i in range(5)))
                 nib.save(image,source/(tag+'_density.nii.gz'))
-            with patch('streampy.population.products.Population') as population:
+            with patch('anatractpy.population.products.Population') as population:
                 population.return_value.points.return_value = points
                 microstructure([{'fa':path},{}],image,None,norm,root)
             folder = root/'Population_Mean_FA'

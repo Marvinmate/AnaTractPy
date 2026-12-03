@@ -11,7 +11,7 @@ import numpy as np
 from dipy.segment.fss import FastStreamlineSearch
 from dipy.tracking.streamline import set_number_of_points
 
-from streampy.population import engine, science, stages
+from anatractpy.population import engine, science, stages
 from types import SimpleNamespace
 
 

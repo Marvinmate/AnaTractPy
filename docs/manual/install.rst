@@ -1,10 +1,10 @@
-Install StreamPy
-================
+Install AnaTractPy
+==================
 
 Use an isolated CPython environment. Obtain the wheel and its checksum manifest
-from the same authorized release. At the time of qualification, the public PyPI and
-TestPyPI distributions called `streampy` belong to other software. Install the
-release artifact by filename. The Linux wheel tag, CPU architecture and glibc
+from the same authorized release. Public PyPI and TestPyPI project lookups returned HTTP 404 for
+`anatractpy` during release preparation on 2026-12-03. A lookup does not reserve
+the name. Install the local candidate by filename before the first release. The Linux wheel tag, CPU architecture and glibc
 baseline must match the host. On macOS use a compatible universal2 interpreter
 or a supported architecture slice. Source installations need a C++ compiler.
 
@@ -12,14 +12,14 @@ or a supported architecture slice. Source installations need a C++ compiler.
 
    python3.12 -m venv .venv
    . .venv/bin/activate
-   python -m pip install "$STREAMPY_WHEEL"
-   python -c 'import streampy; print(streampy.__version__)'
-   streampy_population_match --version
-   streampy_population_match --help
+   python -m pip install "$ANATRACTPY_WHEEL"
+   python -c 'import anatractpy; print(anatractpy.__version__)'
+   anatractpy_population_match --version
+   anatractpy_population_match --help
 
 For an offline installation, first provision a compatible wheelhouse that contains
 the dependencies and a verified release wheel. Run
-`python -m pip install --no-index --find-links "$WHEELHOUSE" "$STREAMPY_WHEEL"`.
+`python -m pip install --no-index --find-links "$WHEELHOUSE" "$ANATRACTPY_WHEEL"`.
 A source archive can be installed by its local path. The build backend compiles
 the matcher during installation. Runtime matching does not invoke a compiler.
 

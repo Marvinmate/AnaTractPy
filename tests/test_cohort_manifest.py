@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from streampy.cli import command_name, command_parser
-from streampy.cohort_connectivity import cohort_matrix
+from anatractpy.cli import command_name, command_parser
+from anatractpy.cohort_connectivity import cohort_matrix
 
 
 class StagedNucleusManifest(unittest.TestCase):

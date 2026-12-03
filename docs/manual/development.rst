@@ -1,7 +1,7 @@
-Develop and document StreamPy
-=============================
+Develop and document AnaTractPy
+===============================
 
-The `src/streampy` package contains command parsers and scientific domains.
+The `src/anatractpy` package contains command parsers and scientific domains.
 The population package holds the native matcher, single-stage file contracts,
 resampling, support, microstructure, clustering and rendering. Changes to a
 distance comparison, flip policy, missing-value rule or denominator need a
