@@ -1,0 +1,24 @@
+{
+  "science": {
+    "tag": "streampy:0.6.0",
+    "oci_image_manifest_digest": "sha256:705a3e1d1110bd802fd6f75b95bb94b2e450514051ab23a9d7c76db85587178c",
+    "oci_image_config_digest": "sha256:5497a3274c596b49ea834960e3e1e411b09a8534681a5ba4bbecb6db618982ae",
+    "platform": "linux/amd64",
+    "docker_image_inspect_size_bytes": 6444652549,
+    "archive": "streampy-0.6.0-linux-amd64.tar",
+    "recipe": "Apptainer.def",
+    "recipe_sha256": "522558218b789858246668a35913befd49b229bdd353c0dd4592419a38577ad7",
+    "upstream_base": "marvinp45/neurolines_scilus@sha256:d01a65dc58f0a5066d100f1f8fe82a0627543914ad7878cf449d404464b62398"
+  },
+  "mne": {
+    "tag": "streampy_mne:0.6.0",
+    "oci_image_manifest_digest": "sha256:83c686b5338ed337a108bd7479890c2a7a6794098fd3fbb4eae7a19d5fed283d",
+    "oci_image_config_digest": "sha256:cf90c299012c9daf2ad1c5f0a7523007072fbc180ca3faf68ae216dc3dbbfcf3",
+    "platform": "linux/amd64",
+    "docker_image_inspect_size_bytes": 170514625,
+    "archive": "streampy_mne-0.6.0-linux-amd64.tar",
+    "recipe": "MNE.Apptainer.def",
+    "recipe_sha256": "c0d483e40bf2b9f7d34f3e687d7998a0323986fd81fa12363467602a1744303f",
+    "upstream_base": "marvin45700/neurolines-mne-connectograms@sha256:7aae37cc91b8881ab4129c3de5ba2ab7e283b8201f69bf815b0428a624b287bb"
+  }
+}

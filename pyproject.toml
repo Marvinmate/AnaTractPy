@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools==83.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streampy"
+version = "0.6.0"
+description = "Python library for diffusion MRI, streamline processing, tractography and structural connectivity analysis."
+readme = "README.md"
+requires-python = ">=3.10"
+license-files = ["LICENSE.txt", "THIRD_PARTY.md"]
+keywords = ["diffusion MRI", "tractography", "streamlines", "connectivity"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C++",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+]
+dependencies = ["numpy", "scipy", "pandas", "nibabel", "dipy", "matplotlib", "PyYAML", "Pillow"]
+
+[project.optional-dependencies]
+render = ["mne-connectivity==0.9.0"]
+science = ["scilpy==2.3.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"streampy.population" = ["matcher.cpp"]
+
+[project.scripts]
+streampy_connectivity_cohort_matrix = "streampy.cli:main"
+streampy_connectivity_nuclei = "streampy.cli:main"
+streampy_connectivity_subject_summary = "streampy.cli:main"
+streampy_connectivity_validate = "streampy.cli:main"
+streampy_consensus_cohort = "streampy.cli:main"
+streampy_contracts_input = "streampy.cli:main"
+streampy_contracts_publish = "streampy.cli:main"
+streampy_contracts_reconcile = "streampy.cli:main"
+streampy_density_cohort = "streampy.cli:main"
+streampy_microstructure_cohort = "streampy.cli:main"
+streampy_microstructure_subject = "streampy.cli:main"
+streampy_nuclei_collect = "streampy.cli:main"
+streampy_nuclei_prepare = "streampy.cli:main"
+streampy_nuclei_record = "streampy.cli:main"
+streampy_nuclei_restore_header = "streampy.cli:main"
+streampy_qc_cohort = "streampy.cli:main"
+streampy_qc_report = "streampy.cli:main"
+streampy_qc_spatial = "streampy.cli:main"
+streampy_qc_subject = "streampy.cli:main"
+streampy_tractography_classify = "streampy.cli:main"
+streampy_tractography_extract = "streampy.cli:main"
+streampy_tractography_hemisphere_masks = "streampy.cli:main"
+streampy_tractography_hemisphere_report = "streampy.cli:main"
+streampy_tractography_mask_ids = "streampy.cli:main"
+streampy_tractography_mask_inventory = "streampy.cli:main"
+streampy_visualization_connectograms = "streampy.cli:main"
+streampy_population_inventory = "streampy.population.cli:main"
+streampy_population_prepare = "streampy.population.cli:main"
+streampy_population_master = "streampy.population.cli:main"
+streampy_population_match = "streampy.population.cli:main"
+streampy_population_normative = "streampy.population.cli:main"
+streampy_population_microstructure = "streampy.population.cli:main"
+streampy_consensus_geomean_population = "streampy.population.cli:main"
+streampy_consensus_centroid = "streampy.population.cli:main"
+streampy_population_bootstrap_reference = "streampy.population.cli:main"
+streampy_population_bootstrap_fixed = "streampy.population.cli:main"
+streampy_population_bootstrap_reconstruction = "streampy.population.cli:main"
+streampy_population_bootstrap_summary = "streampy.population.cli:main"
+streampy_population_render = "streampy.population.cli:main"
+streampy_population_inputs = "streampy.population.cli:main"
+streampy_tool_versions = "streampy.versions:main"
+streampy_population_geometric_queries = "streampy.population.cli:main"

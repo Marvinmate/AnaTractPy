@@ -1,0 +1,4 @@
+{% extends "!layout.html" %}
+{% block footer %}{{ super() }}
+{% if companion_url %}<div class="footer"><a href="{{ companion_url | e }}">{{ companion_name }} documentation</a></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+StreamPy incorporates the original scientific implementation supplied by
+the NeuroLines contributors. The source delivery at 772bcea contained no
+project-wide grant of rights. The original rights holder retains all applicable
+rights and must supply publication or redistribution terms. No third-party
+license is asserted to apply to the original code by this migration.
+
+See THIRD_PARTY.md for software supplied through independent distributions.

@@ -1,0 +1,10 @@
+# Tested native scientific versions; Python 3.12.7.
+scilpy==2.3.0
+dipy==1.12.1
+nibabel==5.3.3
+numpy==1.26.4
+scipy==1.15.3
+pandas==3.0.3
+matplotlib==3.10.9
+PyYAML==6.0.3
+Pillow==12.3.0

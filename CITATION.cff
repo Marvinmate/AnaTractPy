@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the exact software version and the scientific methods used in your analysis."
+title: "StreamPy"
+type: software
+authors:
+  - name: "NeuroLines contributors"
+version: "0.6.0"
+abstract: "Python library for diffusion MRI, streamline processing, tractography and structural connectivity analysis."
+keywords:
+  - diffusion MRI
+  - tractography
+  - streamlines
+  - structural connectivity

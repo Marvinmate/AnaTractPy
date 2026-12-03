@@ -1,0 +1,40 @@
+name: Publish manually approved distributions
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        type: choice
+        description: Package index with confirmed ownership
+        options: [testpypi, pypi]
+        required: true
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require the reviewed release tag and index ownership
+        env:
+          TARGET: ${{ inputs.repository }}
+          TESTPYPI_OWNER: ${{ vars.TESTPYPI_STREAMPY_OWNER_CONFIRMED }}
+          PYPI_OWNER: ${{ vars.PYPI_STREAMPY_OWNER_CONFIRMED }}
+        run: |
+          test "$GITHUB_REF" = refs/tags/v0.6.0
+          if [ "$TARGET" = testpypi ]; then test "$TESTPYPI_OWNER" = yes; else test "$PYPI_OWNER" = yes; fi
+  build:
+    needs: gate
+    uses: ./.github/workflows/wheels.yml
+  upload:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.repository }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@ed0c53931b1dc9bd32cbe73a98c7f6766f8a527e # v1.13.0
+        with:
+          repository-url: ${{ inputs.repository == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}

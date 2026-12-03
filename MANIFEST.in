@@ -1,0 +1,8 @@
+include THIRD_PARTY.md LICENSE.txt Dockerfile .dockerignore
+include src/streampy/population/matcher.cpp
+recursive-include containers *.sh *.py *.def *.Dockerfile
+recursive-include environments *.txt
+prune tests
+global-exclude *.pyc *.so *.dylib .DS_Store
+include CHANGELOG.md CITATION.cff PUBLICATION.md containers/image-lock.json
+recursive-include containers/offline *.json *.md
