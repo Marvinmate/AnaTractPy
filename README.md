@@ -1,4 +1,4 @@
-# AnaTractPy — Tractography Analysis in Python
+# AnaTractPy : Tractography Analysis in Python
 
 [![Documentation Status](https://app.readthedocs.org/projects/anatractpy/badge/?version=latest)](https://anatractpy.readthedocs.io/en/latest/)
 [![PyPI](https://img.shields.io/pypi/v/anatractpy)](https://pypi.org/project/anatractpy/)
