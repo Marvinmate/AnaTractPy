@@ -7,6 +7,31 @@ tractograms, spatial references, metric maps, label tables and explicit provenan
 NeuroLines uses these commands inside Nextflow processes. You can also run them in
 a shell or import the numerical functions in an independent Python environment.
 
+Quick start
+-----------
+
+Install AnaTractPy from PyPI:
+
+.. code-block:: bash
+
+   pip install anatractpy
+
+Display the installed version and available commands:
+
+.. code-block:: bash
+
+   anatractpy --version
+   anatractpy --help
+   anatractpy --list
+
+AnaTractPy provides 42 scientific commands covering
+tractography, connectivity, microstructure, population
+analysis, bootstrap and quality control.
+
+Author: Marvin Penault
+
+License: BSD-3-Clause
+
 .. toctree::
    :maxdepth: 1
 

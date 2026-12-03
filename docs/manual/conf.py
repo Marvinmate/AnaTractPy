@@ -1,9 +1,16 @@
 from pathlib import Path
 import sys
 
-project = 'AnaTractPy'
-author = 'NeuroLines contributors'
-release = '0.6.0'
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[2]
+
+with (ROOT / "pyproject.toml").open("rb") as f:
+    metadata = tomllib.load(f)["project"]
+
+project = "AnaTractPy"
+author = ", ".join(a["name"] for a in metadata["authors"])
+release = metadata["version"]
 version = release
 sys.path.insert(0, str(Path(__file__).parent / '_ext'))
 extensions = ['release_reference']
