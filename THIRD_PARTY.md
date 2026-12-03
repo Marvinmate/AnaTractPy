@@ -1,6 +1,6 @@
 # Third-party software and provenance
 
-The Python modules and C++ matcher originate from NeuroLines 772bcea0b767fbf665c6eea18ad43efcfe798b22. The source delivery describes the original code’s licensing status. See LICENSE.txt.
+The Python modules and C++ matcher originate from NeuroLines 772bcea0b767fbf665c6eea18ad43efcfe798b22. The original AnaTractPy code is licensed under BSD-3-Clause. See LICENSE.txt. Third-party components retain their respective licenses.
 
 | Component | Distribution |
 | --- | --- |

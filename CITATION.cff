@@ -1,13 +1,18 @@
 cff-version: 1.2.0
-message: "Please cite the exact software version and the scientific methods used in your analysis."
+message: "If you use this software, please cite it using these metadata."
 title: "AnaTractPy: Tractography Analysis in Python"
 type: software
 authors:
-  - name: "NeuroLines contributors"
+  - family-names: "Penault"
+    given-names: "Marvin"
 version: "0.6.0"
-abstract: "Tractography Analysis in Python. Python/C++ library for diffusion MRI, streamline processing, tractography and structural connectivity analysis."
+license: BSD-3-Clause
+repository-code: "https://github.com/Marvinmate/AnaTractPy"
+abstract: "Python/C++ library for diffusion MRI, streamline processing, tractography and structural brain connectivity analysis."
 keywords:
   - diffusion MRI
   - tractography
   - streamlines
   - structural connectivity
+  - neuroimaging
+  - connectomics

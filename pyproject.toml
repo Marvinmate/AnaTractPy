@@ -3,6 +3,8 @@ requires = ["setuptools==83.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
+license = "BSD-3-Clause"
+authors = [{ name = "Marvin Penault" }]
 name = "anatractpy"
 version = "0.6.0"
 description = "Tractography Analysis in Python. Python/C++ library for diffusion MRI, streamline processing, tractography and structural connectivity analysis."
@@ -74,3 +76,9 @@ anatractpy_population_render = "anatractpy.population.cli:main"
 anatractpy_population_inputs = "anatractpy.population.cli:main"
 anatractpy_tool_versions = "anatractpy.versions:main"
 anatractpy_population_geometric_queries = "anatractpy.population.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Marvinmate/AnaTractPy"
+Repository = "https://github.com/Marvinmate/AnaTractPy"
+Documentation = "https://anatractpy.readthedocs.io/"
+Issues = "https://github.com/Marvinmate/AnaTractPy/issues"
