@@ -1,8 +1,38 @@
-# AnaTractPy 0.6.0 — Tractography Analysis in Python
+# AnaTractPy — Tractography Analysis in Python
+
+[![Documentation Status](https://app.readthedocs.org/projects/anatractpy/badge/?version=latest)](https://anatractpy.readthedocs.io/en/latest/)
+[![PyPI](https://img.shields.io/pypi/v/anatractpy)](https://pypi.org/project/anatractpy/)
+[![License](https://img.shields.io/badge/License-BSD--3--Clause-blue.svg)](https://github.com/Marvinmate/AnaTractPy/blob/main/LICENSE.txt)
+[![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
+
+**[Documentation](https://anatractpy.readthedocs.io/en/latest/)** | **[PyPI](https://pypi.org/project/anatractpy/)** | **[GitHub](https://github.com/Marvinmate/AnaTractPy)**
+
 
 AnaTractPy (Tractography Analysis in Python) is a Python/C++ library for diffusion MRI, streamline processing, tractography and structural connectivity analysis. It runs independently of Nextflow. The reference scientific implementation is NeuroLines 772bcea. The package builds its C++ matcher once and loads the installed library through ctypes.
 
-Install this candidate from the verified wheel or source archive. The public PyPI and TestPyPI project lookups for `anatractpy` returned HTTP 404 during preparation on 2026-12-03. A project-name lookup does not reserve the name. After the approved publication, install the tagged release with `python -m pip install anatractpy==0.6.0`. See [installation and publication](PUBLICATION.md).
+AnaTractPy is publicly available on PyPI.
+
+## Quick installation
+
+```bash
+pip install anatractpy
+```
+
+## Quick start
+
+```bash
+anatractpy --version
+anatractpy --help
+anatractpy --list
+```
+
+AnaTractPy provides 42 scientific commands and a general command-line interface.
+
+- **Author:** Marvin Penault
+- **License:** BSD-3-Clause
+- **Documentation:** https://anatractpy.readthedocs.io/
+
+
 
 ## Installing the source
 
