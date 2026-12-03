@@ -1,3 +1,15 @@
+## [0.6.1] - 2026-12-03
+
+### Added
+- General command-line interface: anatractpy.
+- Support for --help, --version and --list.
+- Automatic discovery of all 42 scientific commands.
+- Complete help interface through python -m anatractpy.
+
+### Scientific compatibility
+- No changes to scientific algorithms.
+- All 42 existing scientific commands preserved.
+
 # Release history
 
 ## 0.6.0

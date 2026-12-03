@@ -1,0 +1,89 @@
+"""General command-line interface for AnaTractPy."""
+
+import argparse
+from collections import defaultdict
+from importlib.metadata import distribution
+
+
+def main():
+    dist = distribution("anatractpy")
+
+    commands = sorted(
+        entry.name
+        for entry in dist.entry_points.select(
+            group="console_scripts"
+        )
+        if entry.name.startswith("anatractpy_")
+    )
+
+    groups = defaultdict(list)
+
+    for command in commands:
+        category = command.removeprefix(
+            "anatractpy_"
+        ).split("_", 1)[0]
+
+        groups[category].append(command)
+
+    labels = {
+        "qc": "Quality control",
+        "tool": "Tools",
+    }
+
+    sections = []
+
+    for category, entries in sorted(groups.items()):
+        title = labels.get(
+            category, category.capitalize()
+        )
+
+        sections.append(
+            f"\n{title} ({len(entries)} command{'s' if len(entries) != 1 else ''})"
+        )
+
+        sections.extend(
+            f"  {entry}" for entry in entries
+        )
+
+    epilog = (
+        "\nAvailable scientific commands:\n"
+        + "\n".join(sections)
+        + f"\n\nTotal: {len(commands)} scientific commands."
+        + "\n\nUse <command> --help for detailed arguments."
+        + "\n\nGitHub: https://github.com/Marvinmate/AnaTractPy"
+        + "\nPyPI: https://pypi.org/project/anatractpy/"
+        + "\nDocumentation: https://anatractpy.readthedocs.io/"
+    )
+
+    parser = argparse.ArgumentParser(
+        prog="anatractpy",
+        description=(
+            f"AnaTractPy {dist.version}\n"
+            "Tractography Analysis in Python\n"
+            f"Author: {dist.metadata['Author']}\n"
+            f"License: {dist.metadata['License-Expression']}"
+        ),
+        epilog=epilog,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"AnaTractPy {dist.version}",
+    )
+
+    parser.add_argument(
+        "--list",
+        action="store_true",
+        help="List all installed scientific commands.",
+    )
+
+    args = parser.parse_args()
+
+    if args.list:
+        print("\n".join(commands))
+    else:
+        parser.print_help()
+
+    return 0
