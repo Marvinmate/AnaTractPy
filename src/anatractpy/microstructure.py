@@ -20,8 +20,17 @@ BUNDLES = ["ATR", "STR", "PTR", "ITR", "OTHER"]
 METRICS = ["FA", "MD", "RD", "AD"]
 
 
-def load_image(path: Path) -> np.ndarray:
-    return nib.load(str(path)).get_fdata(dtype=np.float32)
+def load_image(path: Path, reference=None) -> np.ndarray:
+    image = nib.load(str(path))
+    if len(image.shape) != 3 or not np.isfinite(image.affine).all():
+        raise ValueError(f"Invalid native image geometry: {path}")
+    if reference is not None and (
+        image.shape != reference.shape or not np.allclose(
+            image.affine, reference.affine, atol=1e-5, rtol=0
+        )
+    ):
+        raise ValueError(f"Native image grid differs from reference: {path}")
+    return image.get_fdata(dtype=np.float32)
 
 
 def tck_count(path: Path | None) -> float:
@@ -87,11 +96,14 @@ def add_structure(
     anatomical_mask_path: Path | None = None,
     anatomical_mask_data: np.ndarray | None = None,
     known_count: int | None = None,
+    reference=None,
 ) -> None:
     if density_path is None or not density_path.exists():
         return
 
-    density = load_image(density_path)
+    density = load_image(density_path, reference)
+    if not np.isfinite(density).all() or np.any(density < 0):
+        raise ValueError(f"Non-finite or negative native density: {density_path}")
     projection_mask = density > 0
 
     row: dict[str, object] = {
@@ -304,16 +316,17 @@ def subject(args):
     for path in metric_paths.values():
         if not path.exists():
             raise FileNotFoundError(path)
-    cleaned_source_tck = Path(args.cleaned_source_tck).resolve()
+    reference = nib.load(str(metric_paths["FA"]))
+    metric_data = {name: load_image(path, reference) for name, path in metric_paths.items()}
     segmentation_dwi = Path(args.segmentation_dwi).resolve()
+    segmentation_data = load_image(segmentation_dwi, reference)
+    cleaned_source_tck = Path(args.cleaned_source_tck).resolve()
     nuclei_root = Path(args.nuclei_root).resolve()
     global_density = output_dir / f"{subject}_{session}_tract-thalamus_to_brain_density_native.nii.gz"
     if getattr(args, "global_density", None):
         global_density = Path(args.global_density).resolve(strict=True)
     else:
         subprocess.run(["tckmap", str(cleaned_source_tck), str(global_density), "-template", str(metric_paths["FA"]), "-force"], check=True)
-    metric_data = {name: load_image(path) for name, path in metric_paths.items()}
-    segmentation_data = load_image(segmentation_dwi)
     global_mask_data = (segmentation_data > 0).astype(np.uint8)
     bundle_tractograms: dict[str, Path] = {}
     bundle_density_maps: dict[str, Path] = {}
@@ -340,6 +353,7 @@ def subject(args):
         tck_path=cleaned_source_tck,
         anatomical_mask_path=segmentation_dwi,
         anatomical_mask_data=global_mask_data,
+        reference=reference,
     )
     structures_for_maps["GLOBAL_thalamus_to_brain"] = {
         "density": global_density, "mask_path": segmentation_dwi,
@@ -356,6 +370,7 @@ def subject(args):
             tck_path=bundle_tractograms.get(bundle),
             anatomical_mask_path=None,
             anatomical_mask_data=None,
+            reference=reference,
         )
         structures_for_maps[f"TRACT_{bundle}"] = {"density": bundle_density_maps.get(bundle)}
     if getattr(args, "nucleus_inputs", None):
@@ -379,7 +394,7 @@ def subject(args):
             nuclei.append((name, density, nuclei_root/"masks"/f"{name}_mask.nii.gz",
                           nuclei_root/"tractograms"/f"{name}_tracts.tck", None))
     for name, density_path, mask_path, tck_path, count in sorted(nuclei, key=lambda item: item[1].name):
-        mask_data = load_image(mask_path) if mask_path.exists() else None
+        mask_data = load_image(mask_path, reference) if mask_path.exists() else None
 
         add_structure(
             rows,
@@ -393,6 +408,7 @@ def subject(args):
             anatomical_mask_path=mask_path if mask_path.exists() else None,
             anatomical_mask_data=mask_data,
             known_count=count,
+            reference=reference,
         )
         structures_for_maps[f"NUCLEUS_{name}"] = {
             "density": density_path, "mask_path": mask_path if mask_path.exists() else None,

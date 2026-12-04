@@ -78,14 +78,14 @@ struct Tree {
         return x*x+y*y+z*z;
     }
 
-    struct Hit { float limit; int id=-1; bool flip=false; };
+    struct Hit { double limit; int id=-1; bool flip=false; };
 
-    static float point2(const float* a,const float* b) {
-        const float x=a[0]-b[0], y=a[1]-b[1], z=a[2]-b[2];
+    static double point2(const float* a,const float* b) {
+        const double x=double(a[0])-b[0], y=double(a[1])-b[1], z=double(a[2])-b[2];
         return x*x+y*y+z*z;
     }
 
-    void search(int at, const float* q, const Key& k, float endpoint2, bool flip, Hit& best) const {
+    void search(int at, const float* q, const Key& k, double endpoint2, bool flip, Hit& best) const {
         const Node& n=nodes[at];
         const float a=gap2(k,n,0), b=gap2(k,n,36);
         if (a>endpoint2+1e-4f || b>endpoint2+1e-4f) return;
@@ -102,9 +102,9 @@ struct Tree {
         for (int j=n.start; j<n.end; ++j) {
             const int id=order[j];
             const float* p=ref+id*dims;
-            const float u=point2(q,p), v=point2(q+69,p+69);
+            const double u=point2(q,p), v=point2(q+69,p+69);
             if (u>endpoint2 || v>endpoint2) continue;
-            float d=std::sqrt(u)+std::sqrt(v);
+            double d=std::sqrt(u)+std::sqrt(v);
             for (int i=3; i<69 && d<=best.limit; i+=3)
                 d+=std::sqrt(point2(q+i,p+i));
             if (d<best.limit || (d==best.limit && best.id>=0 && id<best.id))
@@ -118,8 +118,8 @@ extern "C" {
 void* make_tree(const float* x, int n) { return new Tree(x,n); }
 void destroy_tree(void* p) { delete static_cast<Tree*>(p); }
 
-void nearest(void* t, const float* query, int n, float radius, float endpoint,
-             int* ids, float* mdf, unsigned char* flips) {
+void nearest64(void* t, const float* query, int n, double radius, double endpoint,
+             int* ids, double* mdf, unsigned char* flips) {
     const Tree& tree = *static_cast<const Tree*>(t);
     for (int i=0;i<n;++i) {
         const float* q=query+i*dims;
@@ -130,7 +130,7 @@ void nearest(void* t, const float* query, int n, float radius, float endpoint,
             std::copy_n(q+(points-1-j)*3,3,reverse.data()+j*3);
         tree.search(0,reverse.data(),signature(reverse.data()),endpoint*endpoint,true,best);
         ids[i]=best.id;
-        mdf[i]=best.id>=0 ? best.limit/points : std::numeric_limits<float>::infinity();
+        mdf[i]=best.id>=0 ? best.limit/points : std::numeric_limits<double>::infinity();
         flips[i]=best.flip;
     }
 }

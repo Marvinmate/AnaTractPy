@@ -1,3 +1,21 @@
+## [0.6.2rc1] - 2026-12-04
+
+### Fixed
+- Absolute affine tolerance and anatomical grid validation.
+- Double precision MDF and endpoint calculations.
+- Invalid anatomical labels and binary presence matrices.
+- Native microstructure grid and density validation.
+- Invalid matcher coordinates and lengths.
+- Consensus projection streamline identity.
+- Consensus quota diagnostics and centroid dependency status.
+
+### Validation
+- 81 tests passed across two specialized environments.
+- 42 additional regression tests.
+- Human matching comparison on 379 observations.
+- All 12 nominal Stratified and Geometric selections preserved.
+- Full HPC and microstructure qualification pending.
+
 ## [0.6.1] - 2026-12-03
 
 ### Added

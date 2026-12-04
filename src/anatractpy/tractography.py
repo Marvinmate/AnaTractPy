@@ -475,7 +475,7 @@ def select_streamlines(candidate, source, atlas, inverse):
 def extract(args):
     image = nib.load(str(args.source_mask))
     atlas_image = nib.load(str(args.atlas))
-    if image.shape != atlas_image.shape or not np.array_equal(image.affine, atlas_image.affine):
+    if image.shape != atlas_image.shape or not np.allclose(image.affine, atlas_image.affine, atol=1e-5, rtol=0):
         raise ValueError('atlas and source mask have different geometry')
     source = np.asarray(image.dataobj)
     if source.ndim != 3 or not np.all(np.isin(source, (0, 1))):
@@ -739,7 +739,7 @@ def build(atlas_path: Path, selectors_path: Path, labels_path: Path,
         raise ValueError(f"output directory already exists: {output_dir}")
     image = nib.load(str(atlas_path))
     data = np.asarray(image.dataobj)
-    if data.ndim != 3 or not np.all(np.isfinite(data)) or not np.allclose(data, np.rint(data)):
+    if data.ndim != 3 or not np.all(np.isfinite(data)) or not np.allclose(data, np.rint(data), atol=1e-5, rtol=0):
         raise ValueError("atlas must be a finite 3D integer-valued image")
     values, counts = np.unique(np.rint(data).astype(np.int64), return_counts=True)
     voxel_counts = dict(zip(values.tolist(), counts.tolist()))

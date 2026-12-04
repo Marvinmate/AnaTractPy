@@ -15,6 +15,8 @@ from dipy.segment.featurespeed import IdentityFeature
 from dipy.segment.metricspeed import AveragePointwiseEuclideanMetric
 from dipy.tracking.streamline import set_number_of_points
 
+from anatractpy.consensus_diagnostics import annotate_and_write, centroid_report
+
 from . import engine
 from .science import Population, raw_tck, save_tck, vertices
 
@@ -98,6 +100,7 @@ def _geomean(rows, ref, seed, folder, historical_report, historical_tracks, cert
             folder.mkdir()
             for f in files:
                 shutil.copyfile(f,folder/f.name)
+            annotate_and_write(saved['historical_report'], folder/'consensus_quota_diagnostics.tsv', bundle_name=name)
             engine.write_json(folder/'provenance.json',{**saved,'reused_from_archive':True,'verification':'SHA-256'})
             return saved['historical_report']['bundles'][name]['thresholds']['0.50']['balanced_streamlines_per_subject']
     legacy = {}
@@ -172,6 +175,7 @@ def _geomean(rows, ref, seed, folder, historical_report, historical_tracks, cert
             shutil.copyfile(source,target)
         else:
             save_tck(target, [])
+    annotate_and_write(info, folder/'consensus_quota_diagnostics.tsv', bundle_name=name)
     engine.write_json(folder/'provenance.json',dict(reused_from_archive=reused,reused_thresholds=sorted(legacy),
                       verification='published census, parameters and ordered source blocks' if reused else 'historical computation', signature=signature,historical_report=info,
                       output_sha256={f.name:engine.digest(f) for f in folder.glob('*.tck')}))
@@ -240,13 +244,16 @@ def centroids(rows, t50, quota, folder):
             sums[present] += local[present]/counts[i,present,None,None]
     n = np.count_nonzero(counts,axis=0)
     np.save(folder/'participant_family_counts.npy',counts)
+    threshold_counts = {}
     for t in LEVELS:
         ids = np.flatnonzero(n*100 >= t*len(rows))
+        threshold_counts[t] = int(len(ids))
         save_tck(folder/f'Consensus_Centroid_{t}.tck',(sums[k]/n[k] for k in ids))
         with (folder/f'Consensus_Centroid_{t}.tsv').open('w') as f:
             w = csv.writer(f,delimiter='\t')
             w.writerow(('family_index','n_subjects','frequency'))
             w.writerows((k,n[k],n[k]/len(rows)) for k in ids)
+    engine.write_json(folder/'status.json', centroid_report(len(rows), quota, len(prototypes), threshold_counts))
 
 
 def fa_class(x):

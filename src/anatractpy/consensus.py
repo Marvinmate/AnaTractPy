@@ -9,6 +9,9 @@ from dipy.io.stateful_tractogram import StatefulTractogram
 from dipy.io.streamline import load_tractogram, save_tractogram
 
 
+from .consensus_diagnostics import annotate_and_write
+
+
 EPS = 1e-6
 
 
@@ -77,7 +80,7 @@ def load_presence_map(record: dict, reference: Path,
                       ref_img: nib.spatialimages.SpatialImage) -> tuple[int, int]:
     """Validate a scilpy binary map and retain counts for provenance."""
     image = nib.load(str(record["presence_map"]))
-    if image.shape[:3] != ref_img.shape[:3] or not np.array_equal(image.affine, ref_img.affine):
+    if image.shape[:3] != ref_img.shape[:3] or not np.allclose(image.affine, ref_img.affine, atol=1e-5, rtol=0):
         raise ValueError(f"presence-map grid differs from reference: {record['presence_map']}")
     data = np.asarray(image.dataobj)
     if data.ndim != 3 or not np.isin(data, (0, 1)).all():
@@ -93,34 +96,38 @@ def compute_geomean_scores(
 ) -> tuple[StatefulTractogram, np.ndarray]:
     projected = load_tractogram(
         str(projected_tractogram), "same", bbox_valid_check=False)
-    dpp = projected.data_per_point["occurrence"]
-    scores = np.zeros(len(projected.streamlines), dtype=np.float64)
-    for i, values in enumerate(dpp):
-        x = np.asarray(values, dtype=np.float64).reshape(-1)
-        x = x[np.isfinite(x)]
-
-        if x.size == 0:
-            scores[i] = 0.0
-            continue
-
-        scores[i] = float(
-            np.exp(
-                np.mean(
-                    np.log(x + EPS)
-                )
-            )
-        )
-
     output_sft = load_tractogram(
-        str(tractogram_path),
-        str(reference_path),
-        bbox_valid_check=False,
-    )
+        str(tractogram_path), str(reference_path), bbox_valid_check=False)
 
-    output_sft.to_rasmm()
-    if len(output_sft.streamlines) != len(scores):
+    # Compare both geometries in the same physical coordinate convention.
+    # TRK header round-trips can introduce small float32 errors.
+    for sft in (projected, output_sft):
+        sft.to_rasmm()
+        sft.to_center()
+    if len(output_sft.streamlines) != len(projected.streamlines):
         raise ValueError("projected tractogram count differs from source")
+    if "occurrence" not in projected.data_per_point:
+        raise ValueError("projected tractogram has no occurrence data")
+    dpp = projected.data_per_point["occurrence"]
+    if len(dpp) != len(projected.streamlines):
+        raise ValueError("occurrence count differs from streamline count")
 
+    scores = np.zeros(len(projected.streamlines), dtype=np.float64)
+    for i, (source, curve, values) in enumerate(zip(
+        output_sft.streamlines, projected.streamlines, dpp
+    )):
+        if (source.shape != curve.shape or not np.isfinite(source).all()
+                or not np.isfinite(curve).all()
+                or not np.allclose(source, curve, atol=1e-4, rtol=0)):
+            raise ValueError(f"projected streamline {i} geometry/order differs from source")
+        x = np.asarray(values, dtype=np.float64).reshape(-1)
+        if x.size != len(curve):
+            raise ValueError(f"occurrence vertex count differs for streamline {i}")
+        if not np.isfinite(x).all() or np.any((x < 0) | (x > 1)):
+            raise ValueError(f"invalid occurrence values for streamline {i}")
+        if x.size:
+            # Preserve the historical score for valid inputs, including EPS.
+            scores[i] = float(np.exp(np.mean(np.log(x + EPS))))
     return output_sft, scores
 
 
@@ -183,8 +190,8 @@ def cohort(args):
             _, streamline_counts[subject] = load_presence_map(record, reference, ref_img)
 
         occurrence_img = nib.load(str(args.occurrence_map))
-        if (occurrence_img.shape[:3] != dimensions or
-                not np.array_equal(occurrence_img.affine, ref_img.affine)):
+        if (occurrence_img.shape != dimensions or
+                not np.allclose(occurrence_img.affine, ref_img.affine, atol=1e-5, rtol=0)):
             raise ValueError('occurrence-map grid differs from reference')
         occurrence = np.asarray(occurrence_img.dataobj, dtype=np.float32)
         if not np.isfinite(occurrence).all() or np.any((occurrence < 0) | (occurrence > 1)):
@@ -200,8 +207,8 @@ def cohort(args):
             if getattr(args, 'prepare_observation', None):
                 args.prepare_observation(record)
             loo_img = nib.load(str(record['loo_map']))
-            if (loo_img.shape[:3] != dimensions or
-                    not np.array_equal(loo_img.affine, ref_img.affine)):
+            if (loo_img.shape != dimensions or
+                    not np.allclose(loo_img.affine, ref_img.affine, atol=1e-5, rtol=0)):
                 raise ValueError(f"leave-one-out grid differs: {record['loo_map']}")
             loo = np.asarray(loo_img.dataobj, dtype=np.float32)
             if not np.isfinite(loo).all() or np.any((loo < 0) | (loo > 1)):
@@ -271,5 +278,6 @@ def cohort(args):
                 'final_streamline_count': int(balanced * count if streamed_writer else len(selected)), 'tractogram': output.name,
             }
         summary['bundles'][bundle] = bundle_summary
+    annotate_and_write(summary, provenance_dir / 'consensus_quota_diagnostics.tsv')
     with (provenance_dir / 'cohort_tractograms_summary.json').open('w') as handle:
         json.dump(summary, handle, indent=2, sort_keys=True)

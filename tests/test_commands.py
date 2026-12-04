@@ -36,7 +36,7 @@ class PublicCommands(unittest.TestCase):
                         with self.assertRaises(SystemExit) as status:
                             entry.load()()
                     self.assertEqual(status.exception.code, 0)
-                    self.assertIn("0.6.0" if flag == "--version" else "usage:", result.getvalue())
+                    self.assertIn(metadata.version("anatractpy") if flag == "--version" else "usage:", result.getvalue())
 
     def test_selected_labels_keep_order(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -91,7 +91,7 @@ class PublicCommands(unittest.TestCase):
         buf=io.StringIO()
         with redirect_stdout(buf):
             versions.main(["anatractpy","numpy"])
-        expected=f'    anatractpy: "0.6.0"\n    numpy: "{metadata.version("numpy")}"\n'
+        expected=f'    anatractpy: "{metadata.version("anatractpy")}"\n    numpy: "{metadata.version("numpy")}"\n'
         self.assertEqual(buf.getvalue(),expected)
 
 

@@ -30,6 +30,7 @@ def load_matcher(library):
         return
     api = ctypes.CDLL(filename)
     f32 = ndpointer(dtype=np.float32, flags='C_CONTIGUOUS')
+    f64 = ndpointer(dtype=np.float64, flags='C_CONTIGUOUS')
     i64 = ndpointer(dtype=np.int64, flags='C_CONTIGUOUS')
     i32 = ndpointer(dtype=np.int32, flags='C_CONTIGUOUS')
     u8 = ndpointer(dtype=np.uint8, flags='C_CONTIGUOUS')
@@ -37,19 +38,27 @@ def load_matcher(library):
     api.make_tree.restype = ctypes.c_void_p
     api.destroy_tree.argtypes = [ctypes.c_void_p]
     api.destroy_tree.restype = None
-    api.nearest.argtypes = [ctypes.c_void_p, f32, ctypes.c_int, ctypes.c_float, ctypes.c_float, i32, f32, u8]
-    api.nearest.restype = None
+    api.nearest64.argtypes = [ctypes.c_void_p, f32, ctypes.c_int, ctypes.c_double, ctypes.c_double, i32, f64, u8]
+    api.nearest64.restype = None
     api.resample.argtypes = [f32, i64, ctypes.c_int, f32, f32]
     api.resample.restype = ctypes.c_int
     api.merge_runs.argtypes = [i64, i64, ctypes.c_int, i64, i64]
     api.merge_runs.restype = None
 
 
+def validate_points(points):
+    """Validate coordinates at the Python/C++ boundary with bounded memory."""
+    if points.ndim != 3 or points.shape[1:] != (N_POINTS, 3):
+        raise ValueError('Exact matching requires 24 ordered RAS+ points per streamline')
+    for start in range(0, len(points), 4096):
+        if not np.isfinite(points[start:start+4096]).all():
+            raise ValueError('Streamline coordinates must be finite')
+
+
 class Tree:
     def __init__(self, reference):
         self.reference = np.ascontiguousarray(reference, dtype=np.float32)
-        if self.reference.shape[1:] != (24, 3):
-            raise ValueError('Exact matching requires 24 ordered RAS+ points per streamline')
+        validate_points(self.reference)
         self.tree = api.make_tree(self.reference, len(self.reference)) if len(self.reference) else None
 
     def __enter__(self):
@@ -62,15 +71,16 @@ class Tree:
 
     def query(self, query, radius, ends):
         query = np.ascontiguousarray(query, dtype=np.float32)
-        if query.shape[1:] != (24, 3) or not np.isfinite([radius, ends]).all() or radius <= 0 or ends < 0:
+        validate_points(query)
+        if not np.isfinite([radius, ends]).all() or radius <= 0 or ends < 0:
             raise ValueError('Invalid geometry, MDF radius or endpoint cap')
         n = len(query)
         ids = np.full(n, -1, np.int32)
-        dist = np.full(n, np.inf, np.float32)
+        dist = np.full(n, np.inf, np.float64)
         flip = np.zeros(n, np.uint8)
         if self.tree and n:
-            api.nearest(self.tree, query, n, radius, ends, ids, dist, flip)
-            # Float32 division at the cut-off must respect the published strict MDF test.
+            api.nearest64(self.tree, query, n, radius, ends, ids, dist, flip)
+            # Final decision and reported distances use double precision.
             boundary = dist >= radius
             ids[boundary] = -1
             dist[boundary] = np.inf
@@ -79,6 +89,11 @@ class Tree:
 
 
 def strata(points, lengths):
+    points = np.asarray(points)
+    lengths = np.asarray(lengths)
+    validate_points(points)
+    if lengths.shape != (len(points),) or not np.isfinite(lengths).all() or np.any(lengths <= 0):
+        raise ValueError('One finite positive length is required per streamline')
     ends = np.floor((points[:, [0, -1]] + 160) / 8).astype(np.int64)
     mid = np.floor((points[:, [11, 12]].mean(axis=1) + 160) / 12).astype(np.int64)
     length = np.floor(lengths / 8).astype(np.int64)

@@ -38,7 +38,7 @@ def labels_from_yaml(path):
 
 def endpoint_report(source_tck, segmentation, global_region, labels):
     if segmentation.shape[:3] != global_region.shape[:3] or not np.allclose(
-            segmentation.affine, global_region.affine, rtol=1e-5, atol=1e-5):
+            segmentation.affine, global_region.affine, rtol=0, atol=1e-5):
         raise ValueError('Segmentation and global region mask have different geometry')
     region = global_region.get_fdata(dtype=np.float32) > 0
     rounded = np.rint(segmentation.get_fdata(dtype=np.float32)).astype(np.int32)
@@ -173,8 +173,11 @@ def collect_density(args):
 
 def restore_header(args):
     segmentation = nib.load(args.segmentation)
-    mask = np.asarray(nib.load(args.mask).dataobj)
-    if mask.shape != segmentation.shape or not np.all((mask == 0) | (mask == 1)):
+    mask_image = nib.load(args.mask)
+    mask = np.asarray(mask_image.dataobj)
+    if (mask.ndim != 3 or mask.shape != segmentation.shape
+            or not np.allclose(mask_image.affine, segmentation.affine, rtol=0, atol=1e-5)
+            or not np.all((mask == 0) | (mask == 1))):
         raise ValueError('The MRtrix mask must be binary and match the segmentation grid')
     nib.save(nib.Nifti1Image(mask.astype(np.uint8), segmentation.affine,
                             segmentation.header), args.output)

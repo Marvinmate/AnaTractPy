@@ -64,7 +64,7 @@ def check_geometry(ref_img, img, path):
             f"{img.shape} != {ref_img.shape}"
         )
 
-    if not np.allclose(ref_img.affine, img.affine, atol=1e-5):
+    if not np.allclose(ref_img.affine, img.affine, atol=1e-5, rtol=0):
         raise ValueError(
             f"Affine mismatch for {path}"
         )

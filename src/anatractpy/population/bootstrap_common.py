@@ -66,6 +66,12 @@ def load_presence(normative, variant):
     matrix = np.load(normative / variant / "presence.npy", mmap_mode="r", allow_pickle=False)
     if matrix.ndim != 2 or matrix.dtype not in (np.bool_, np.uint8):
         raise ValueError(f"Expected a binary participant by streamline matrix: {variant}")
+    # Check the values as well as the dtype, without materializing a full copy.
+    if matrix.dtype == np.uint8:
+        for i in range(matrix.shape[0]):
+            for j in range(0, matrix.shape[1], 1 << 20):
+                if np.any(matrix[i, j:j + (1 << 20)] > 1):
+                    raise ValueError(f"Non-binary presence values: {variant}")
     return matrix
 
 
