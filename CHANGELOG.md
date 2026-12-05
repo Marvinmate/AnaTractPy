@@ -1,4 +1,4 @@
-## [0.6.2rc1] - 2026-12-04
+## [0.6.2] - 2026-12-04
 
 ### Fixed
 - Absolute affine tolerance and anatomical grid validation.
