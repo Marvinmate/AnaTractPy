@@ -1,6 +1,6 @@
 """AnaTractPy: diffusion MRI and streamline processing in Python."""
 
-__version__ = "0.7.0.dev0"
+__version__ = "0.7.0"
 
 
 def load(path, *, lazy=True):

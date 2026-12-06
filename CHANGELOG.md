@@ -1,3 +1,27 @@
+## 0.7.0
+
+### Added
+- 30 high-level scientific CLI commands and a public Python API.
+- Generic tractogram manipulation, geometric matching, spatial mapping,
+  structural connectivity, microstructure, population and validation workflows.
+
+### Performance
+- Native C++ acceleration of density, extract and occurrence.
+- Observed speedups: 47.85x for density (1 million synthetic streamlines),
+  19.17x for extract (100,000 streamlines), and 25.05x for occurrence
+  (three participants, 10,000 streamlines each).
+- Exact output parity on the tested benchmark datasets. Timings are historical
+  comparisons on the same workstation, not simultaneous measurements.
+
+### Compatibility and validation
+- All 42 historical scientific entry points retained; historical scientific
+  modules and population matching engine unchanged.
+- 192 tests and 97 subtests passed in the development environment; one optional
+  historical MNE test was skipped.
+- Independent synthetic numerical qualification completed. Real-cohort
+  validation of the new population interfaces is not yet complete.
+- Existing NeuroLines installations can remain pinned to 0.6.2.
+
 ## [0.6.2] - 2026-12-04
 
 ### Fixed

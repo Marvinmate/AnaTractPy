@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Penault"
     given-names: "Marvin"
-version: "0.6.1"
+version: "0.7.0"
 license: BSD-3-Clause
 repository-code: "https://github.com/Marvinmate/AnaTractPy"
 abstract: "Python/C++ library for diffusion MRI, streamline processing, tractography and structural brain connectivity analysis."

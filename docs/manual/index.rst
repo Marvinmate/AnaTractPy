@@ -43,3 +43,9 @@ License: BSD-3-Clause
    validation
    development
    references
+
+.. toctree::
+   :maxdepth: 2
+   :caption: High-level interface
+
+   highlevel

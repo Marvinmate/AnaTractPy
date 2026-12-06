@@ -1,5 +1,38 @@
 # AnaTractPy : Tractography Analysis in Python
 
+## AnaTractPy 0.7.0
+
+30 high-level scientific commands and a public Python API, with all 42
+historical scientific entry points retained.
+
+### Installation
+
+```bash
+pip install anatractpy==0.7.0
+```
+
+### Quick start
+
+```bash
+anatractpy --help
+anatractpy info input.tck
+anatractpy stats input.tck
+anatractpy match A.tck B.tck --mdf 4 --endpoint 6
+anatractpy density input.tck density.nii.gz --reference T1.nii.gz
+```
+
+```python
+import anatractpy as atp
+tractogram = atp.load("input.tck")
+print(tractogram.count)
+print(tractogram.mean_length)
+```
+
+See the documentation for scientific conventions, command-specific parameters
+and external tool requirements. Real-cohort validation of the new population
+interfaces is not yet complete.
+
+
 [![Documentation Status](https://app.readthedocs.org/projects/anatractpy/badge/?version=latest)](https://anatractpy.readthedocs.io/en/latest/)
 [![PyPI](https://img.shields.io/pypi/v/anatractpy)](https://pypi.org/project/anatractpy/)
 [![License](https://img.shields.io/badge/License-BSD--3--Clause-blue.svg)](https://github.com/Marvinmate/AnaTractPy/blob/main/LICENSE.txt)
