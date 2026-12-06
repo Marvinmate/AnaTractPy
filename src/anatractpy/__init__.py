@@ -22,3 +22,22 @@ def filter(source, *, min_length=None, max_length=None):
 def resample(source, *, points=24):
     from .api.tractography import resample as operation
     return operation(source, points=points)
+
+def merge(sources):
+    from .api.advanced import merge as operation
+    return operation(sources)
+
+
+def split(source, output, *, size):
+    from .api.advanced import split as operation
+    return operation(source, output, size=size)
+
+
+def convert(source, output, *, reference=None, drop_metadata=False, force=False):
+    from .api.advanced import convert as operation
+    return operation(source, output, reference=reference, drop_metadata=drop_metadata, force=force)
+
+
+def transform(source, *, affine, inverse=False):
+    from .api.advanced import transform as operation
+    return operation(source, affine=affine, inverse=inverse)

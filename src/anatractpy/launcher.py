@@ -78,6 +78,10 @@ def main():
             "  anatractpy extract INPUT.tck OUTPUT.tck --mask ROI.nii.gz\n"
             "  anatractpy filter INPUT.tck OUTPUT.tck --min-length MM\n"
             "  anatractpy resample INPUT.tck OUTPUT.tck --points N\n"
+            "  anatractpy merge A.tck B.tck OUTPUT.tck\n"
+            "  anatractpy split INPUT.tck OUTPUT_DIR --size N\n"
+            "  anatractpy convert INPUT OUTPUT [--reference IMAGE]\n"
+            "  anatractpy transform INPUT.tck OUTPUT.tck --affine MATRIX\n"
             "\nUse anatractpy <command> --help for details.\n"
             + epilog
         ),
