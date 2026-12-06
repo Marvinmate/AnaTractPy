@@ -92,6 +92,9 @@ def main():
             "  anatractpy connectome INPUT.tck ATLAS.nii.gz MATRIX.csv\n"
             "  anatractpy connectome-mean MATRICES_DIR OUTPUT_DIR\n"
             "  anatractpy connectogram MATRIX.csv OUTPUT.png\n"
+            "  anatractpy microstructure METRIC.nii.gz DENSITY.nii.gz\n"
+            "  anatractpy microstructure-mean INPUT_DIR OUTPUT_DIR --reference IMAGE\n"
+            "  anatractpy density-mean INPUT_DIR OUTPUT_DIR --reference IMAGE\n"
             "\nUse anatractpy <command> --help for details.\n"
             + epilog
         ),

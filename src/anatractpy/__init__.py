@@ -88,3 +88,17 @@ def connectome_mean(sources, output, *, pattern='*.csv', thresholds=(.5,.75,.9),
 def connectogram(matrix, output, *, top_k=12, labels=None, force=False):
     from .api.structural_connectivity import connectogram as operation
     return operation(matrix, output, top_k=top_k, labels=labels, force=force)
+
+def microstructure_stats(metric, density, *, mask=None, missing='strict'):
+    from .api.quantitative import microstructure_stats as operation
+    return operation(metric, density, mask=mask, missing=missing)
+
+
+def microstructure_mean(sources, output, *, reference, pattern='*.nii*', min_coverage=.9, positive_only=False):
+    from .api.quantitative import microstructure_mean as operation
+    return operation(sources, output, reference=reference, pattern=pattern, min_coverage=min_coverage, positive_only=positive_only)
+
+
+def density_mean(sources, output, *, reference, pattern='*.nii*'):
+    from .api.quantitative import density_mean as operation
+    return operation(sources, output, reference=reference, pattern=pattern)

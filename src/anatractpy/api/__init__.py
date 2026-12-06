@@ -21,3 +21,7 @@ __all__ += ["density", "endpoints", "occurrence", "sample"]
 from .structural_connectivity import connectome, connectome_mean, connectogram
 
 __all__ += ["connectome", "connectome_mean", "connectogram"]
+
+from .quantitative import microstructure_stats, microstructure_mean, density_mean
+
+__all__ += ["microstructure_stats", "microstructure_mean", "density_mean"]

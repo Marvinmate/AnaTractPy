@@ -16,11 +16,16 @@ from .spatial_cli import COMMANDS as SPATIAL_COMMANDS
 
 from .connectivity_cli import COMMANDS as CONNECTIVITY_COMMANDS
 
-COMMANDS = ("info", "stats") + MANIPULATION_COMMANDS + ADVANCED_COMMANDS + GEOMETRY_COMMANDS + SPATIAL_COMMANDS + CONNECTIVITY_COMMANDS
+from .quantitative_cli import COMMANDS as QUANTITATIVE_COMMANDS
+
+COMMANDS = ("info", "stats") + MANIPULATION_COMMANDS + ADVANCED_COMMANDS + GEOMETRY_COMMANDS + SPATIAL_COMMANDS + CONNECTIVITY_COMMANDS + QUANTITATIVE_COMMANDS
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in QUANTITATIVE_COMMANDS:
+        from .quantitative_cli import main as quantitative_main
+        return quantitative_main(argv)
     if argv and argv[0] in CONNECTIVITY_COMMANDS:
         from .connectivity_cli import main as connectivity_main
         return connectivity_main(argv)
