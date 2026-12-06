@@ -41,3 +41,17 @@ def convert(source, output, *, reference=None, drop_metadata=False, force=False)
 def transform(source, *, affine, inverse=False):
     from .api.advanced import transform as operation
     return operation(source, affine=affine, inverse=inverse)
+
+def match(query, reference, *, mdf=4.0, endpoint=6.0, batch_size=16384):
+    from .api.geometry import match as operation
+    return operation(query, reference, mdf=mdf, endpoint=endpoint, batch_size=batch_size)
+
+
+def compare(a, b, *, mdf=4.0, endpoint=6.0, batch_size=16384):
+    from .api.geometry import compare as operation
+    return operation(a, b, mdf=mdf, endpoint=endpoint, batch_size=batch_size)
+
+
+def cluster(source, output, *, distance=4.0, points=24):
+    from .api.geometry import cluster as operation
+    return operation(source, output, distance=distance, points=points)

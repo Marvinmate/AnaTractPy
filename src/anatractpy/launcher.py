@@ -82,6 +82,9 @@ def main():
             "  anatractpy split INPUT.tck OUTPUT_DIR --size N\n"
             "  anatractpy convert INPUT OUTPUT [--reference IMAGE]\n"
             "  anatractpy transform INPUT.tck OUTPUT.tck --affine MATRIX\n"
+            "  anatractpy match A.tck B.tck [--mdf MM --endpoint MM]\n"
+            "  anatractpy compare A.tck B.tck\n"
+            "  anatractpy cluster INPUT.tck OUTPUT_DIR --distance MM\n"
             "\nUse anatractpy <command> --help for details.\n"
             + epilog
         ),

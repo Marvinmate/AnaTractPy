@@ -10,11 +10,16 @@ from .manipulation_cli import COMMANDS as MANIPULATION_COMMANDS
 
 from .advanced_cli import COMMANDS as ADVANCED_COMMANDS
 
-COMMANDS = ("info", "stats") + MANIPULATION_COMMANDS + ADVANCED_COMMANDS
+from .geometry_cli import COMMANDS as GEOMETRY_COMMANDS
+
+COMMANDS = ("info", "stats") + MANIPULATION_COMMANDS + ADVANCED_COMMANDS + GEOMETRY_COMMANDS
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in GEOMETRY_COMMANDS:
+        from .geometry_cli import main as geometry_main
+        return geometry_main(argv)
     if argv and argv[0] in ADVANCED_COMMANDS:
         from .advanced_cli import main as advanced_main
         return advanced_main(argv)

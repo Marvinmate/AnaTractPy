@@ -9,3 +9,7 @@ __all__ = ["Tractogram", "load", "TractogramResult", "extract", "filter_length",
 from .advanced import merge, split, convert, transform
 
 __all__ += ["merge", "split", "convert", "transform"]
+
+from .geometry import MatchResult, match, compare, cluster
+
+__all__ += ["MatchResult", "match", "compare", "cluster"]
