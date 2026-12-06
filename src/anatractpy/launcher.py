@@ -89,6 +89,9 @@ def main():
             "  anatractpy endpoints INPUT.tck OUTPUT.nii.gz --reference IMAGE\n"
             "  anatractpy occurrence SUBJECTS_DIR OUTPUT.nii.gz --reference IMAGE\n"
             "  anatractpy sample INPUT.tck IMAGE OUTPUT.tsv\n"
+            "  anatractpy connectome INPUT.tck ATLAS.nii.gz MATRIX.csv\n"
+            "  anatractpy connectome-mean MATRICES_DIR OUTPUT_DIR\n"
+            "  anatractpy connectogram MATRIX.csv OUTPUT.png\n"
             "\nUse anatractpy <command> --help for details.\n"
             + epilog
         ),

@@ -14,11 +14,16 @@ from .geometry_cli import COMMANDS as GEOMETRY_COMMANDS
 
 from .spatial_cli import COMMANDS as SPATIAL_COMMANDS
 
-COMMANDS = ("info", "stats") + MANIPULATION_COMMANDS + ADVANCED_COMMANDS + GEOMETRY_COMMANDS + SPATIAL_COMMANDS
+from .connectivity_cli import COMMANDS as CONNECTIVITY_COMMANDS
+
+COMMANDS = ("info", "stats") + MANIPULATION_COMMANDS + ADVANCED_COMMANDS + GEOMETRY_COMMANDS + SPATIAL_COMMANDS + CONNECTIVITY_COMMANDS
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in CONNECTIVITY_COMMANDS:
+        from .connectivity_cli import main as connectivity_main
+        return connectivity_main(argv)
     if argv and argv[0] in SPATIAL_COMMANDS:
         from .spatial_cli import main as spatial_main
         return spatial_main(argv)

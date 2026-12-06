@@ -74,3 +74,17 @@ def occurrence(sources, output, *, reference, pattern='*.tck', force=False):
 def sample(source, image=None, output=None, *, maps=None, interpolation='linear', stat='mean', missing='strict', force=False):
     from .api.spatial import sample as operation
     return operation(source, image, output, maps=maps, interpolation=interpolation, stat=stat, missing=missing, force=force)
+
+def connectome(source, atlas, output, *, force=False):
+    from .api.structural_connectivity import connectome as operation
+    return operation(source, atlas, output, force=force)
+
+
+def connectome_mean(sources, output, *, pattern='*.csv', thresholds=(.5,.75,.9), positive_threshold=0.):
+    from .api.structural_connectivity import connectome_mean as operation
+    return operation(sources, output, pattern=pattern, thresholds=thresholds, positive_threshold=positive_threshold)
+
+
+def connectogram(matrix, output, *, top_k=12, labels=None, force=False):
+    from .api.structural_connectivity import connectogram as operation
+    return operation(matrix, output, top_k=top_k, labels=labels, force=force)

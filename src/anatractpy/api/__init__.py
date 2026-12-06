@@ -17,3 +17,7 @@ __all__ += ["MatchResult", "match", "compare", "cluster"]
 from .spatial import density, endpoints, occurrence, sample
 
 __all__ += ["density", "endpoints", "occurrence", "sample"]
+
+from .structural_connectivity import connectome, connectome_mean, connectogram
+
+__all__ += ["connectome", "connectome_mean", "connectogram"]
