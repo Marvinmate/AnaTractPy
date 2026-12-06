@@ -94,6 +94,20 @@ def _counts(obj, image, inverse, ends=False):
     return data,n,outside
 
 
+def _density_counts(obj, image, inverse):
+    """Same phase-5 geometry, with the segment loop and deduplication in C++."""
+    from . import _density
+    data = np.zeros(image.shape, dtype=np.int64)
+    n = outside = 0
+    for curve in obj.streamlines:
+        points, _ = _curve(curve)
+        vox = np.ascontiguousarray(nib.affines.apply_affine(inverse, points) + .5,
+                                   dtype=np.float64)
+        visited = _density.accumulate(vox, data)
+        n += 1
+        outside += int(visited == 0)
+    return data, n, outside
+
 @contextmanager
 def _staged(output, inputs, *, force=False, suffix):
     out = _protect(output,inputs)
@@ -127,7 +141,8 @@ def _write_map(data, image, output, inputs, force):
 def _count_map(source, output, reference, force, ends):
     obj = _source(source)
     image, inverse = _grid(reference)
-    data,n,outside = _counts(obj,image,inverse,ends)
+    data,n,outside = (_counts(obj,image,inverse,True) if ends
+                      else _density_counts(obj,image,inverse))
     if data.max() > np.iinfo(np.int32).max:
         raise ValueError('Voxel count exceeds int32 range')
     _write_map(data.astype(np.int32),image,output,[obj.path,Path(reference).resolve()],force)
