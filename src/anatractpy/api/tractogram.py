@@ -214,6 +214,11 @@ class Tractogram:
 
         return result
 
+    def save(self, output, *, force=False):
+        """Save TCK geometry to a new TCK file."""
+        from .tractography import save
+        return save(self, output, force=force)
+
     def __len__(self):
         return self.count
 

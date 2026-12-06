@@ -6,10 +6,16 @@ import json
 import sys
 
 
-COMMANDS = ("info", "stats")
+from .manipulation_cli import COMMANDS as MANIPULATION_COMMANDS
+
+COMMANDS = ("info", "stats") + MANIPULATION_COMMANDS
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in MANIPULATION_COMMANDS:
+        from .manipulation_cli import main as manipulation_main
+        return manipulation_main(argv)
 
     parser = argparse.ArgumentParser(
         prog="anatractpy",

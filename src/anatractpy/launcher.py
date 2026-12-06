@@ -75,6 +75,9 @@ def main():
             "\nHigh-level commands:\n"
             "  anatractpy info INPUT.tck\n"
             "  anatractpy stats INPUT.tck\n"
+            "  anatractpy extract INPUT.tck OUTPUT.tck --mask ROI.nii.gz\n"
+            "  anatractpy filter INPUT.tck OUTPUT.tck --min-length MM\n"
+            "  anatractpy resample INPUT.tck OUTPUT.tck --points N\n"
             "\nUse anatractpy <command> --help for details.\n"
             + epilog
         ),
