@@ -1,0 +1,115 @@
+"""User-friendly AnaTractPy command-line interface."""
+
+import argparse
+import csv
+import json
+import sys
+
+
+COMMANDS = ("info", "stats")
+
+
+def main(argv=None):
+
+    parser = argparse.ArgumentParser(
+        prog="anatractpy",
+        description="High-level tractography analysis."
+    )
+
+    subparsers = parser.add_subparsers(
+        dest="command",
+        required=True
+    )
+
+    descriptions = {
+        "info": "Inspect tractogram metadata and geometry.",
+        "stats": "Compute detailed streamline statistics.",
+    }
+
+    for command, description in descriptions.items():
+
+        sub = subparsers.add_parser(
+            command,
+            help=description,
+            description=description
+        )
+
+        sub.add_argument(
+            "input",
+            help="Input TCK or TRK tractogram."
+        )
+
+        sub.add_argument(
+            "--format",
+            choices=["text", "json", "tsv"],
+            default="text",
+            help="Output format (default: text)."
+        )
+
+        sub.add_argument(
+            "--eager",
+            action="store_true",
+            help="Load all streamlines into memory."
+        )
+
+    args = parser.parse_args(argv)
+
+    from .api.tractogram import load
+
+    try:
+        tractogram = load(
+            args.input,
+            lazy=not args.eager
+        )
+
+        result = tractogram.summary(
+            detailed=args.command == "stats"
+        )
+
+    except (OSError, ValueError, EOFError) as exc:
+        parser.exit(1, f"Error: {exc}\n")
+
+    if args.format == "json":
+
+        print(json.dumps(
+            result,
+            indent=2,
+            allow_nan=False
+        ))
+
+    elif args.format == "tsv":
+
+        writer = csv.writer(
+            sys.stdout,
+            delimiter="\t",
+            lineterminator="\n"
+        )
+
+        writer.writerow(["metric", "value"])
+
+        for key, value in result.items():
+            writer.writerow([
+                key,
+                json.dumps(value, allow_nan=False)
+            ])
+
+    else:
+
+        print(f"\nAnaTractPy — {args.command}")
+        print("=" * 65)
+
+        for key, value in result.items():
+
+            label = key.replace("_", " ").capitalize()
+
+            if value is None:
+                value = "N/A"
+
+            elif isinstance(value, float):
+                value = f"{value:.6f}"
+
+            print(f"{label:<30} : {value}")
+
+        print("=" * 65)
+
+    return 0

@@ -6,6 +6,14 @@ from importlib.metadata import distribution
 
 
 def main():
+    import sys
+
+    from .highlevel_cli import COMMANDS
+
+    if len(sys.argv) > 1 and sys.argv[1] in COMMANDS:
+        from .highlevel_cli import main as highlevel_main
+        return highlevel_main(sys.argv[1:])
+
     dist = distribution("anatractpy")
 
     commands = sorted(
@@ -63,7 +71,13 @@ def main():
             f"Author: {dist.metadata['Author']}\n"
             f"License: {dist.metadata['License-Expression']}"
         ),
-        epilog=epilog,
+        epilog=(
+            "\nHigh-level commands:\n"
+            "  anatractpy info INPUT.tck\n"
+            "  anatractpy stats INPUT.tck\n"
+            "\nUse anatractpy <command> --help for details.\n"
+            + epilog
+        ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
 
