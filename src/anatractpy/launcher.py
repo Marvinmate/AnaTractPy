@@ -85,6 +85,10 @@ def main():
             "  anatractpy match A.tck B.tck [--mdf MM --endpoint MM]\n"
             "  anatractpy compare A.tck B.tck\n"
             "  anatractpy cluster INPUT.tck OUTPUT_DIR --distance MM\n"
+            "  anatractpy density INPUT.tck OUTPUT.nii.gz --reference IMAGE\n"
+            "  anatractpy endpoints INPUT.tck OUTPUT.nii.gz --reference IMAGE\n"
+            "  anatractpy occurrence SUBJECTS_DIR OUTPUT.nii.gz --reference IMAGE\n"
+            "  anatractpy sample INPUT.tck IMAGE OUTPUT.tsv\n"
             "\nUse anatractpy <command> --help for details.\n"
             + epilog
         ),

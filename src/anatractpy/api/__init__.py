@@ -13,3 +13,7 @@ __all__ += ["merge", "split", "convert", "transform"]
 from .geometry import MatchResult, match, compare, cluster
 
 __all__ += ["MatchResult", "match", "compare", "cluster"]
+
+from .spatial import density, endpoints, occurrence, sample
+
+__all__ += ["density", "endpoints", "occurrence", "sample"]

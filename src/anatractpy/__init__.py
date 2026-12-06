@@ -55,3 +55,22 @@ def compare(a, b, *, mdf=4.0, endpoint=6.0, batch_size=16384):
 def cluster(source, output, *, distance=4.0, points=24):
     from .api.geometry import cluster as operation
     return operation(source, output, distance=distance, points=points)
+
+def density_map(source, output, *, reference, force=False):
+    from .api.spatial import density as operation
+    return operation(source, output, reference=reference, force=force)
+
+
+def endpoints(source, output, *, reference, force=False):
+    from .api.spatial import endpoints as operation
+    return operation(source, output, reference=reference, force=force)
+
+
+def occurrence(sources, output, *, reference, pattern='*.tck', force=False):
+    from .api.spatial import occurrence as operation
+    return operation(sources, output, reference=reference, pattern=pattern, force=force)
+
+
+def sample(source, image=None, output=None, *, maps=None, interpolation='linear', stat='mean', missing='strict', force=False):
+    from .api.spatial import sample as operation
+    return operation(source, image, output, maps=maps, interpolation=interpolation, stat=stat, missing=missing, force=force)

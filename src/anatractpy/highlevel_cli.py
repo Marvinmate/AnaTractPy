@@ -12,11 +12,16 @@ from .advanced_cli import COMMANDS as ADVANCED_COMMANDS
 
 from .geometry_cli import COMMANDS as GEOMETRY_COMMANDS
 
-COMMANDS = ("info", "stats") + MANIPULATION_COMMANDS + ADVANCED_COMMANDS + GEOMETRY_COMMANDS
+from .spatial_cli import COMMANDS as SPATIAL_COMMANDS
+
+COMMANDS = ("info", "stats") + MANIPULATION_COMMANDS + ADVANCED_COMMANDS + GEOMETRY_COMMANDS + SPATIAL_COMMANDS
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in SPATIAL_COMMANDS:
+        from .spatial_cli import main as spatial_main
+        return spatial_main(argv)
     if argv and argv[0] in GEOMETRY_COMMANDS:
         from .geometry_cli import main as geometry_main
         return geometry_main(argv)
