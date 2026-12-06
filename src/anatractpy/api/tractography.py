@@ -159,6 +159,27 @@ def _segment_hits(a, b, mask):
     return bool(_hits(a + mids[:, None] * delta, mask).any())
 
 
+def _intersection_python(vox, support):
+    """Original phase-2 intersection predicate, retained as the oracle."""
+    return _hits(vox, support).any() or any(
+        _segment_hits(a, b, support) for a, b in zip(vox[:-1], vox[1:])
+    )
+
+
+def _intersection_native(vox, support):
+    """Preserve the stored-vertex check and accelerate only segment crossings."""
+    if _hits(vox, support).any():
+        return True
+    # Preserve the Python path for exceptional affine results or empty grids.
+    if min(support.shape) < 1 or not np.isfinite(vox).all():
+        return _intersection_python(vox, support)
+    from . import _density
+    try:
+        return _density.intersects(np.ascontiguousarray(vox, dtype=np.float64), support)
+    except ValueError:
+        return _intersection_python(vox, support)
+
+
 def extract(source, *, mask, mode='intersection'):
     """Keep TCK curves touching a positive mask voxel or meeting endpoint criteria.
 
@@ -183,16 +204,14 @@ def extract(source, *, mask, mode='intersection'):
         inverse = np.linalg.inv(affine)
     except np.linalg.LinAlgError as exc:
         raise ValueError('Singular mask affine') from exc
-    support = data > 0
+    support = np.ascontiguousarray(data > 0)
 
     def generate():
         for points in obj.streamlines:
             p, _ = _curve(points)
             if mode == 'intersection':
                 vox = nib.affines.apply_affine(inverse, p) + 0.5
-                hit = _hits(vox, support).any() or any(
-                    _segment_hits(a, b, support) for a, b in zip(vox[:-1], vox[1:])
-                )
+                hit = _intersection_native(vox, support)
             else:
                 vox = nib.affines.apply_affine(inverse, p[[0, -1]]) + 0.5
                 flags = _hits(vox, support)

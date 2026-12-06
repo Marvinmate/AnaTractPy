@@ -102,6 +102,42 @@ static PyObject* accumulate(PyObject*,PyObject* args) {
     } catch(const std::bad_alloc&) { return PyErr_NoMemory(); }
       catch(const std::exception& e) { PyErr_SetString(PyExc_ValueError,e.what()); return nullptr; }
 }
-static PyMethodDef methods[]={{"accumulate",accumulate,METH_VARARGS,"Accumulate one validated polyline, once per visited voxel."},{nullptr,nullptr,0,nullptr}};
+
+// Same half-open voxel and positive-length segment conventions as accumulate.
+// The caller tests stored vertices separately, as in the original extract.
+static PyObject* intersects(PyObject*, PyObject* args) {
+    PyObject *points, *mask;
+    if(!PyArg_ParseTuple(args,"OO",&points,&mask)) return nullptr;
+    Buffer p,m;
+    if(PyObject_GetBuffer(points,&p.v,PyBUF_C_CONTIGUOUS|PyBUF_FORMAT)<0) return nullptr;
+    if(PyObject_GetBuffer(mask,&m.v,PyBUF_C_CONTIGUOUS|PyBUF_FORMAT)<0) return nullptr;
+    if(p.v.ndim!=2 || p.v.shape[1]!=3 || p.v.shape[0]<2 ||
+       p.v.itemsize!=8 || !p.v.format || std::strcmp(p.v.format,"d")!=0 ||
+       m.v.ndim!=3 || m.v.itemsize!=1 || !m.v.format || std::strcmp(m.v.format,"?")!=0 ||
+       m.v.shape[0]<1 || m.v.shape[1]<1 || m.v.shape[2]<1) {
+        PyErr_SetString(PyExc_ValueError,"Expected contiguous float64 XYZ and 3D boolean mask");
+        return nullptr;
+    }
+    try {
+        const Index n=p.v.shape[0]; const Index* shape=m.v.shape;
+        const char* raw=static_cast<const char*>(p.v.buf);
+        const unsigned char* support=static_cast<const unsigned char*>(m.v.buf);
+        std::vector<Index> ids; std::vector<double> cuts;
+        ids.reserve(32); cuts.reserve(16);
+        double a[3],b[3]; std::memcpy(a,raw,24);
+        for(int k=0;k<3;++k) if(!std::isfinite(a[k])) throw std::domain_error("Nonfinite voxel coordinates");
+        for(Index i=1;i<n;++i) {
+            std::memcpy(b,raw+i*24,24);
+            for(int k=0;k<3;++k) if(!std::isfinite(b[k])) throw std::domain_error("Nonfinite voxel coordinates");
+            ids.clear(); segment(a,b,shape,cuts,ids);
+            for(Index j:ids) if(support[j]) Py_RETURN_TRUE;
+            std::copy(b,b+3,a);
+        }
+        Py_RETURN_FALSE;
+    } catch(const std::bad_alloc&) { return PyErr_NoMemory(); }
+      catch(const std::exception& e) { PyErr_SetString(PyExc_ValueError,e.what()); return nullptr; }
+}
+
+static PyMethodDef methods[]={{"accumulate",accumulate,METH_VARARGS,"Accumulate one validated polyline, once per visited voxel."},{"intersects",intersects,METH_VARARGS,"Test segment crossings against a boolean mask."},{nullptr,nullptr,0,nullptr}};
 static PyModuleDef module={PyModuleDef_HEAD_INIT,"_density",nullptr,-1,methods};
 PyMODINIT_FUNC PyInit__density(void){ return PyModule_Create(&module); }

@@ -193,7 +193,7 @@ def occurrence(sources, output, *, reference, pattern='*.tck', force=False):
     count=np.zeros(image.shape,dtype=np.int64)
     empty=0
     for obj in objs:
-        data,n,_=_counts(obj,image,inverse)
+        data,n,_=_density_counts(obj,image,inverse)
         count += data>0
         empty += int(n==0)
     values=(count/len(objs)).astype(np.float32)
