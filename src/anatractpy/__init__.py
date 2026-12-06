@@ -102,3 +102,35 @@ def microstructure_mean(sources, output, *, reference, pattern='*.nii*', min_cov
 def density_mean(sources, output, *, reference, pattern='*.nii*'):
     from .api.quantitative import density_mean as operation
     return operation(sources, output, reference=reference, pattern=pattern)
+
+def nuclei_connections(*args, **kwargs):
+    from .api.final_workflows import nuclei_connections as operation
+    return operation(*args, **kwargs)
+
+def classify_streamlines(*args, **kwargs):
+    from .api.final_workflows import classify_streamlines as operation
+    return operation(*args, **kwargs)
+
+def population_mean(*args, **kwargs):
+    from .api.final_workflows import population_mean as operation
+    return operation(*args, **kwargs)
+
+def consensus_spatial(*args, **kwargs):
+    from .api.final_workflows import consensus_spatial as operation
+    return operation(*args, **kwargs)
+
+def centroid_population(*args, **kwargs):
+    from .api.final_workflows import centroid_population as operation
+    return operation(*args, **kwargs)
+
+def bootstrap_population(*args, **kwargs):
+    from .api.final_workflows import bootstrap_population as operation
+    return operation(*args, **kwargs)
+
+def qc_tractogram(*args, **kwargs):
+    from .api.final_workflows import qc_tractogram as operation
+    return operation(*args, **kwargs)
+
+def render_tractogram(*args, **kwargs):
+    from .api.final_workflows import render_tractogram as operation
+    return operation(*args, **kwargs)

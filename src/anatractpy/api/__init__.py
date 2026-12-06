@@ -25,3 +25,7 @@ __all__ += ["connectome", "connectome_mean", "connectogram"]
 from .quantitative import microstructure_stats, microstructure_mean, density_mean
 
 __all__ += ["microstructure_stats", "microstructure_mean", "density_mean"]
+
+from .final_workflows import nuclei_connections, classify_streamlines, population_mean, consensus_spatial, centroid_population, bootstrap_population, qc_tractogram, render_tractogram
+
+__all__ += ['nuclei_connections', 'classify_streamlines', 'population_mean', 'consensus_spatial', 'centroid_population', 'bootstrap_population', 'qc_tractogram', 'render_tractogram']

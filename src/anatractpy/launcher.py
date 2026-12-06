@@ -95,6 +95,14 @@ def main():
             "  anatractpy microstructure METRIC.nii.gz DENSITY.nii.gz\n"
             "  anatractpy microstructure-mean INPUT_DIR OUTPUT_DIR --reference IMAGE\n"
             "  anatractpy density-mean INPUT_DIR OUTPUT_DIR --reference IMAGE\n"
+            "  anatractpy nuclei INPUT.tck ATLAS.nii.gz OUTPUT.tsv --labels IDS\n"
+            "  anatractpy classify INPUT.tck ATLAS.nii.gz OUTPUT.tsv\n"
+            "  anatractpy population-mean SUBJECTS_DIR OUTPUT_DIR --reference IMAGE --mask MASK\n"
+            "  anatractpy consensus SUBJECTS_DIR OUTPUT_DIR --reference IMAGE\n"
+            "  anatractpy centroid CONSENSUS_DIR OUTPUT_DIR\n"
+            "  anatractpy bootstrap POPULATION_DIR OUTPUT_DIR\n"
+            "  anatractpy qc INPUT.tck [--reference IMAGE]\n"
+            "  anatractpy render INPUT.tck OUTPUT.png\n"
             "\nUse anatractpy <command> --help for details.\n"
             + epilog
         ),
