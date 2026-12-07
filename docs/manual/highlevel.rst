@@ -1,8 +1,8 @@
 High-level commands and Python API
 ==================================
 
-AnaTractPy 0.7.0 provides 30 high-level commands. The 42 historical
-scientific entry points remain available.
+AnaTractPy 0.7.1 provides 31 high-level commands.
+The 42 historical scientific entry points remain available.
 
 Command reference
 -----------------
@@ -599,6 +599,31 @@ stats
                             Output format (default: text).
       --eager               Load all streamlines into memory.
 
+streamfa
+~~~~~~~~
+
+.. code-block:: text
+
+    usage: anatractpy streamfa [-h] [--reference REFERENCE] [--points POINTS]
+                               [--no-png]
+                               input fa output
+    
+    Sample an aligned FA map along each streamline and export classes, TSF, TSV
+    and PNG views.
+    
+    positional arguments:
+      input                 Input TCK in RAS+ mm
+      fa                    Aligned 3D FA NIfTI
+      output                New output directory
+    
+    options:
+      -h, --help            show this help message and exit
+      --reference REFERENCE
+                            Optional aligned anatomical NIfTI for the PNG
+                            background
+      --points POINTS       Uniform arclength samples per streamline (default 24)
+      --no-png              Only export quantitative and tractogram products
+
 transform
 ~~~~~~~~~
 
@@ -986,6 +1011,20 @@ split
 ::
 
     Split TCK into consecutive chunks of at most size streamlines.
+
+streamfa
+~~~~~~~~
+
+.. code-block:: python
+
+    streamfa(source, fa, output, *, reference=None, points=24, png=True)
+
+::
+
+    Export strict per-streamline FA means, classes and optional PNG projections.
+    
+    TCK and FA must already be registered in the same physical frame. No registration
+    or harmonization is performed. Missing/out-of-range samples invalidate the mean.
 
 transform
 ~~~~~~~~~

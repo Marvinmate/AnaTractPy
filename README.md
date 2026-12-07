@@ -1,14 +1,14 @@
 # AnaTractPy : Tractography Analysis in Python
 
-## AnaTractPy 0.7.0
+## AnaTractPy 0.7.1
 
-30 high-level scientific commands and a public Python API, with all 42
+31 high-level scientific commands and a public Python API, with all 42
 historical scientific entry points retained.
 
 ### Installation
 
 ```bash
-pip install anatractpy==0.7.0
+pip install anatractpy==0.7.1
 ```
 
 ### Quick start
@@ -145,3 +145,14 @@ The SIF build uses the exported local OCI/Docker content. The NF pipeline can us
 The population estimator resamples to 24 arc-length points, uses strictly MDF <4 mm and both endpoint distances ≤6 mm, and limits each participant to one contributing trajectory per anchor. It keeps deterministic ordering, the rounded arithmetic-mean master size, 50/75/90% support thresholds, 1,000 fixed-anchor bootstrap draws and 50 full reconstructions. FA tractograms reuse the coordinates and order of their corresponding stratified tractograms; TSF/TSV carry the metric information. Scalar zero and absence are distinct. Synthetic profiles permit numerical validation of interpolation and projection. Human FA qualification requires verified individual DTI inputs.
 
 On the command line, every stage works in its own working directory and receives the necessary scientific artifacts explicitly. Geometry preparation, exact matching, DTI, consensus, bootstraps and figure production can therefore be qualified without a Nextflow installation. See [licenses and software providers](THIRD_PARTY.md).
+
+
+### Streamline fractional anisotropy
+
+    anatractpy streamfa input.tck FA.nii.gz output/ --reference T1w.nii.gz
+
+Sample an aligned FA map along each streamline using trilinear interpolation and uniform arclength sampling.
+
+Exports TCK, TSF, TSV, JSON and PNG files with five empirical FA classes.
+
+FA thresholds: 0.375, 0.400, 0.425 and 0.450. These are visualization intervals, not clinical thresholds.
