@@ -1,3 +1,37 @@
+## 0.7.1
+
+### Added
+- New `anatractpy streamfa` command and Python API.
+- Streamline-wise fractional anisotropy sampling.
+- Uniform arclength sampling with 24 points by default.
+- Trilinear interpolation in physical RAS+ coordinates.
+- Automatic axial, coronal and sagittal PNG rendering.
+- TCK, TSF, TSV and JSON exports.
+- Reclassification of existing population FA products.
+
+### Improved
+- Five empirical FA visualization classes.
+- New thresholds: 0.375, 0.400, 0.425 and 0.450.
+- Backward-compatible rendering of legacy FA products.
+- Missing FA values remain represented in white.
+- Original streamline geometries and raw FA values preserved.
+
+### Validation
+- 195 tests passed, 97 subtests passed.
+- One optional MNE test skipped.
+- Population FA reclassification tested on GESTE.
+- Individual ATR analysis tested on 8,533 streamlines,
+  with complete FA sampling coverage.
+- 31 high-level commands and 42 historical scientific
+  entry points retained.
+
+### Compatibility
+- Existing NeuroLines installations may remain pinned
+  to AnaTractPy 0.6.2.
+- FA visualization classes are empirical display intervals,
+  not clinical or biological thresholds.
+
+
 ## 0.7.0
 
 ### Added
