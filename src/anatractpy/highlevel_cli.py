@@ -20,11 +20,16 @@ from .quantitative_cli import COMMANDS as QUANTITATIVE_COMMANDS
 
 from .final_cli import COMMANDS as FINAL_COMMANDS
 
-COMMANDS = ("info", "stats") + MANIPULATION_COMMANDS + ADVANCED_COMMANDS + GEOMETRY_COMMANDS + SPATIAL_COMMANDS + CONNECTIVITY_COMMANDS + QUANTITATIVE_COMMANDS + FINAL_COMMANDS
+from .streamfa_cli import COMMANDS as STREAMFA_COMMANDS
+
+COMMANDS = ("info", "stats") + MANIPULATION_COMMANDS + ADVANCED_COMMANDS + GEOMETRY_COMMANDS + SPATIAL_COMMANDS + CONNECTIVITY_COMMANDS + QUANTITATIVE_COMMANDS + FINAL_COMMANDS + STREAMFA_COMMANDS
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in STREAMFA_COMMANDS:
+        from .streamfa_cli import main as streamfa_main
+        return streamfa_main(argv)
     if argv and argv[0] in FINAL_COMMANDS:
         from .final_cli import main as final_main
         return final_main(argv)

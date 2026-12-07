@@ -134,3 +134,7 @@ def qc_tractogram(*args, **kwargs):
 def render_tractogram(*args, **kwargs):
     from .api.final_workflows import render_tractogram as operation
     return operation(*args, **kwargs)
+
+def streamfa(*args, **kwargs):
+    from .api.streamfa import streamfa as operation
+    return operation(*args, **kwargs)

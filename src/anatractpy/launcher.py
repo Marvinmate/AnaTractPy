@@ -103,6 +103,7 @@ def main():
             "  anatractpy bootstrap POPULATION_DIR OUTPUT_DIR\n"
             "  anatractpy qc INPUT.tck [--reference IMAGE]\n"
             "  anatractpy render INPUT.tck OUTPUT.png\n"
+            "  anatractpy streamfa INPUT.tck FA.nii.gz OUTPUT_DIR\n"
             "\nUse anatractpy <command> --help for details.\n"
             + epilog
         ),

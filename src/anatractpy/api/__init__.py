@@ -29,3 +29,7 @@ __all__ += ["microstructure_stats", "microstructure_mean", "density_mean"]
 from .final_workflows import nuclei_connections, classify_streamlines, population_mean, consensus_spatial, centroid_population, bootstrap_population, qc_tractogram, render_tractogram
 
 __all__ += ['nuclei_connections', 'classify_streamlines', 'population_mean', 'consensus_spatial', 'centroid_population', 'bootstrap_population', 'qc_tractogram', 'render_tractogram']
+
+from .streamfa import streamfa
+
+__all__ += ["streamfa"]
