@@ -11,7 +11,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import map_coordinates
 
-from .products import COLORS, LEVELS, raw_tck, vertices
+from .products import (COLORS, FA_LABELS, LEGACY_COLORS, LEGACY_FA_LABELS,
+                       LEVELS, raw_tck, vertices)
 
 METHODS = ('Consensus_Geomean','Consensus_Centroid','Population_Mean_Stratified','Population_Mean_FA')
 CYAN = (42,218,236)
@@ -20,15 +21,39 @@ FOV = 205.
 SIZE = 510
 
 
+def fa_palette(folder):
+    """Select the legend by the actual class files, not by the software version."""
+    folder = Path(folder)
+    matches = []
+    for colors, labels in ((COLORS,FA_LABELS),(LEGACY_COLORS,LEGACY_FA_LABELS)):
+        if all({p.name for p in (folder/'classes').glob(f'Population_Mean_FA_{t}_*.tck')}
+               == {f'Population_Mean_FA_{t}_{label}.tck' for label in colors}
+               for t in LEVELS):
+            matches.append((colors,labels))
+    if len(matches) != 1:
+        raise ValueError(f'Incomplete or mixed FA class layout: {folder}; reclassify first')
+    colors,labels = matches[0]
+    report = folder/'distribution.json'
+    if report.is_file():
+        distribution = json.loads(report.read_text())
+        if any(set(distribution[str(t)]['classes']) != set(colors) for t in LEVELS):
+            raise ValueError(f'FA class layout disagrees with distribution: {folder}')
+    return colors,labels
+
+
 def layers(folder,method,t):
     stem = 'Population_Mean' if method==METHODS[2] else method
     path = folder/f'{stem}_{t}.tck'
     _, ends = raw_tck(path)
     if method==METHODS[3]:
-        tracks = [(path.parent/'classes'/f'{path.stem}_{label}.tck',color) for label,color in COLORS.items()]
+        colors,_ = fa_palette(folder)
+        tracks = [(path.parent/'classes'/f'{path.stem}_{label}.tck',color) for label,color in colors.items()]
     else:
         return ([(path,CYAN)] if len(ends) else []), len(ends)
-    return [(p,c) for p,c in tracks if len(raw_tck(p)[1])],len(ends)
+    counts = [len(raw_tck(p)[1]) for p,c in tracks]
+    if sum(counts) != len(ends):
+        raise ValueError(f'FA class counts do not match the full tractogram: {path}')
+    return [(p,c) for (p,c),n in zip(tracks,counts) if n],len(ends)
 
 
 def panel_title(method, level, tracks, count):
@@ -110,6 +135,7 @@ def render_products(inputs, ref, folder):
     image = nib.load(ref)
     use_mrview = bool(shutil.which('mrview') and shutil.which('xvfb-run'))
     reason = None
+    colors,labels = fa_palette(inputs[METHODS[3]])
     panels = {(method,t): layers(inputs[method],method,t) for method in METHODS for t in LEVELS}
     titles = {key: panel_title(*key, *data) for key, data in panels.items()}
     for plane,name in enumerate(('sagittal','coronal','axial')):
@@ -135,11 +161,19 @@ def render_products(inputs, ref, folder):
                     raise
                 reason = repr(exc)
                 use_mrview = False
-        for j,(color,label) in enumerate(zip(COLORS,('FA < 0.30','0.30 ≤ FA < 0.35','0.35 ≤ FA < 0.40','FA ≥ 0.40','FA missing'))):
-            left = 12+j*(3*SIZE//5)
+        # Fit every legend entry into its slot; six entries include the missing class.
+        slot = board.width//len(colors)
+        legend_size = 22
+        legend_font = font
+        while max(draw.textlength(label,font=legend_font) for label in labels) > slot-44:
+            legend_size -= 1
+            legend_font = ImageFont.truetype(font_manager.findfont('DejaVu Sans'),legend_size)
+        for j,(color,label) in enumerate(zip(colors,labels,strict=True)):
+            left = 12+j*slot
             top = board.height-53
-            draw.rectangle([left,top,left+24,top+24],fill=COLORS[color])
-            draw.text((left+32,top),label,font=font,fill='white')
+            draw.rectangle([left,top,left+24,top+24],fill=colors[color])
+            draw.text((left+32,top),label,font=legend_font,fill='white')
         board.save(folder/f'Cohort_THALtoBRAIN_{name}.png')
         (folder/f'{name}.json').write_text(json.dumps(dict(renderer='MRview+Xvfb' if use_mrview else 'CPU Agg',
-                focus_ras_mm=FOCUS.tolist(), fov_mm=FOV, lighting=True, virtual_display_error=reason)))
+                focus_ras_mm=FOCUS.tolist(), fov_mm=FOV, lighting=True, virtual_display_error=reason,
+                fa_legend=[dict(label=label,rgb=colors[color]) for color,label in zip(colors,labels,strict=True)])))

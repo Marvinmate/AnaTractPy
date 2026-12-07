@@ -22,8 +22,21 @@ from .science import Population, raw_tck, save_tck, vertices
 
 LEVELS = (50, 75, 90)
 METRICS = ('fa', 'md', 'rd', 'ad')
-COLORS = dict(gray=(128,128,128), yellow=(255,223,0), green=(50,205,50),
-              blue=(40,120,255), white=(255,255,255))
+# Display-only bins in raw FA units; never filter or rescale the scientific values.
+FA_THRESHOLDS = (.375, .400, .425, .450)
+FA_CLASSES = ('purple', 'blue', 'teal', 'green', 'yellow')
+COLORS = dict(zip(FA_CLASSES + ('white',), (
+    (68,1,84), (59,82,139), (33,145,140),
+    (94,201,98), (253,231,37), (255,255,255))))
+FA_LABELS = (
+    f'FA < {FA_THRESHOLDS[0]:.3f}',
+    *(f'{a:.3f} ≤ FA < {b:.3f}' for a,b in zip(FA_THRESHOLDS,FA_THRESHOLDS[1:])),
+    f'FA ≥ {FA_THRESHOLDS[-1]:.3f}', 'FA missing')
+# Historic exports use different meanings for the shared blue/green/yellow names.
+LEGACY_COLORS = dict(gray=(128,128,128), yellow=(255,223,0), green=(50,205,50),
+                     blue=(40,120,255), white=(255,255,255))
+LEGACY_FA_LABELS = ('FA < 0.30', '0.30 ≤ FA < 0.35', '0.35 ≤ FA < 0.40',
+                    'FA ≥ 0.40', 'FA missing')
 
 
 def ordered_source_blocks(path, quota, rows):
@@ -259,7 +272,86 @@ def centroids(rows, t50, quota, folder):
 def fa_class(x):
     if not np.isfinite(x):
         return 'white'
-    return ('gray','yellow','green','blue')[np.searchsorted([.30,.35,.40],x,side='right')]
+    return FA_CLASSES[np.searchsorted(FA_THRESHOLDS,x,side='right')]
+
+
+def fa_distribution(fa, offsets):
+    finite = fa[np.isfinite(fa)]
+    return dict(classes=offsets,raw_fa=engine.summary(finite),
+                quantiles={str(q):float(np.quantile(finite,q)) if len(finite) else None
+                           for q in (.01,.05,.25,.75,.95,.99)})
+
+
+def reclassify_fa(source, destination):
+    """Rebuild display classes from saved raw FA and full ordered TCKs, without fitting.
+
+    Source is the published Population_Mean_FA folder. Destination must not exist.
+    Original TSV scientific fields, full TCKs and TSFs are preserved.
+    """
+    source, destination = Path(source).resolve(strict=True), Path(destination).resolve()
+    if destination.exists() or destination.is_relative_to(source):
+        raise ValueError('Use a new destination outside the original FA directory')
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix='.fa-reclassify-', dir=destination.parent) as tmp:
+        folder = Path(tmp)/'Population_Mean_FA'
+        classes = folder/'classes'
+        classes.mkdir(parents=True)
+        distribution = {}
+        master_records = {}
+        for t in ('master', *map(str, LEVELS)):
+            stem = f'Population_Mean_FA_{t}'
+            with (source/(stem+'.tsv')).open(newline='') as stream:
+                reader = csv.DictReader(stream, delimiter='\t')
+                fields = reader.fieldnames
+                required = {'master_index', 'fa_raw_mean', 'fa_class', 'class_tck_index'}
+                if not fields or not required.issubset(fields):
+                    raise ValueError(f'Incomplete FA table: {stem}')
+                records = list(reader)
+            ids = [int(row['master_index']) for row in records]
+            if len(set(ids)) != len(ids):
+                raise ValueError(f'Duplicate master indices: {stem}')
+            # Check that every threshold row agrees with the master on scientific fields.
+            scientific = [key for key in fields if key not in ('fa_class','class_tck_index')]
+            if t == 'master':
+                master_records = {index: {key: row[key] for key in scientific}
+                                  for index,row in zip(ids,records)}
+            elif any(index not in master_records or
+                     any(row[key] != master_records[index].get(key) for key in scientific)
+                     for index,row in zip(ids,records)):
+                raise ValueError(f'FA rows disagree with master: {stem}')
+            fa = np.array([np.nan if row['fa_raw_mean'] == 'NA' else float(row['fa_raw_mean'])
+                           for row in records], dtype=np.float64)
+            labels = np.array([fa_class(x) for x in fa], dtype=str)
+            offsets = dict.fromkeys(COLORS,0)
+            with (folder/(stem+'.tsv')).open('w', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=fields, delimiter='\t')
+                writer.writeheader()
+                for row,label in zip(records,labels):
+                    row['fa_class'] = label
+                    row['class_tck_index'] = str(offsets[label])
+                    offsets[label] += 1
+                    writer.writerow(row)
+            distribution[t] = fa_distribution(fa,offsets)
+            if t == 'master':
+                continue
+            track = source/(stem+'.tck')
+            raw,ends = raw_tck(track,len(records))
+            if len(ends) != len(records):
+                raise ValueError(f'TCK/TSV count mismatch: {stem}')
+            # Preserve exact full tractogram and point scalar bytes.
+            for ext in ('.tck','.tsf'):
+                shutil.copyfile(source/(stem+ext),folder/(stem+ext))
+            for label in COLORS:
+                selection = np.flatnonzero(labels==label)
+                target = classes/f'{stem}_{label}.tck'
+                save_tck(target,(vertices(raw,ends,i) for i in selection))
+                if len(raw_tck(target)[1]) != offsets[label]:
+                    raise ValueError(f'FA class count mismatch: {target}')
+        engine.write_json(folder/'distribution.json',distribution)
+        if destination.exists():
+            raise FileExistsError(destination)
+        folder.rename(destination)
+    return destination
 
 
 def sample_participant(pop, row, key, ref, indices, i):
@@ -355,10 +447,7 @@ def microstructure(rows, ref, prepared, norm, root):
                 w.writerow([index,p['n_present'],p['frequency'],label,offsets[label],
                             *(v[index] if np.isfinite(v[index]) else 'NA' for k in METRICS for v in values[k])])
                 offsets[label] += 1
-        finite = fa[np.isfinite(fa)]
-        distribution[t] = dict(classes=offsets,raw_fa=engine.summary(finite),
-                               quantiles={str(q):float(np.quantile(finite,q)) if len(finite) else None
-                                          for q in (.01,.05,.25,.75,.95,.99)})
+        distribution[t] = fa_distribution(fa,offsets)
         if t=='master':
             continue
         track = stem.with_suffix('.tck')
